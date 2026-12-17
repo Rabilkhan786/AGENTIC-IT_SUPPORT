@@ -1,0 +1,46 @@
+application:
+  name: IT Support Copilot
+
+paths:
+  data_dir: Data
+
+api:
+  host: 0.0.0.0
+  port: 8000
+
+database:
+  connect_timeout_seconds: 10
+
+storage:
+  bucket_name: it-support-documents
+  timeout_seconds: 30
+
+documents:
+  max_file_size_mb: 25
+
+models:
+  dense_embedding: BAAI/bge-base-en-v1.5
+  dense_dimension: 768
+  normalize_embeddings: true
+  sparse_embedding: pinecone-sparse-english-v0
+  reranker: bge-reranker-v2-m3
+  reranker_enabled: true
+
+pinecone:
+  dense_index_name: it-support-kb-dense
+  sparse_index_name: it-support-kb-sparse
+  namespace: company-knowledge
+  dense_metric: cosine
+  sparse_metric: dotproduct
+
+chunking:
+  chunk_size: 1200
+  chunk_overlap: 120
+  batch_size: 32
+
+retrieval:
+  top_k: 5
+  candidate_multiplier: 3
+  rrf_k: 60
+  rerank_top_n: 5
+  weights: [0.5, 0.5]

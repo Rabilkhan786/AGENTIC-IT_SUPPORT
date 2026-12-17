@@ -1,0 +1,49 @@
+EMPLOYEE IT SUPPORT FAQ   |   Company training environment
+
+REPORTING A PROBLEM
+How do I start?  Name the app, device, symptom and time. Include the error
+code, what you tried and whether you can still work.
+Example: "Windows 11, VPN error 809 since 9 AM. Websites load. I reopened
+the VPN client once and still cannot reach the shared drive."
+
+What should I leave out?  Never paste passwords, one-time codes, tokens,
+private links, recovery keys or customer data. Remove names and confidential
+details from error messages. Describe the symptom without a screenshot.
+
+TICKETS AND FOLLOW-UPS
+When is a ticket opened?  Reporting a problem or making a valid service
+request opens one. A greeting, a how-to question or a status check does not.
+
+The same issue returned. What now?  Continue the original conversation.
+Give the ticket number if known and explain what changed. If several
+issues are open, identify the one you mean.
+
+What if I have a second problem?  Describe it separately. A printer fault
+and a VPN outage can be tracked on separate tickets in the same chat.
+
+How do I check progress?  Ask "What is the status of my VPN ticket?"
+Mention any new error and what happened after the last suggested check.
+
+ACCOUNT ACCESS
+Does asking how to unlock create a request?  No. To request action, say
+"Unlock my account." The service checks your identity and lock status.
+You can request an unlock only for your own demo account.
+
+Does approval mean I can sign in?  Approval allows the service to proceed.
+Wait for a verified result. If verification is pending, ask for an update
+on the same request. A denied, cancelled or expired request makes no change.
+
+What if I forgot my password?  Ask IT for password reset help. Unlocking
+an account does not reset a password or replace a missing sign-in device.
+
+HUMAN SUPPORT AND RESOLUTION
+Can I speak to IT right away?  Say "Get me IT" even if you do not know the
+cause. The handoff includes known symptoms, checks and missing details.
+A prepared handoff still needs delivery confirmation.
+
+What if a fix fails?  Say which step failed and what you saw. Skip checks
+you already tried. Ask for a person if you want to stop troubleshooting.
+
+When is the problem fixed?  Repeat the original task. For example, check
+that new mail arrives in Outlook or that the intended printer produced
+the page. If only part of the task works, describe what still fails.

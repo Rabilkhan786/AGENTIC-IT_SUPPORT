@@ -1,0 +1,73 @@
+"""Load application configuration and environment credentials."""
+
+from functools import lru_cache
+from pathlib import Path
+from typing import Any, Literal
+
+import yaml
+from pydantic import Field
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+
+PROJECT_ROOT = Path(__file__).resolve().parents[3]
+YAML_PATH = Path(__file__).with_name("config.yaml")
+
+
+class Settings(BaseSettings):
+    """Manage environment variables and external service credentials."""
+
+    model_config = SettingsConfigDict(
+        env_file=PROJECT_ROOT / ".env",
+        env_prefix="IT_SUPPORT_",
+        extra="ignore",
+        populate_by_name=True,
+    )
+
+    server_actor_id: str | None = None
+
+    environment: Literal["local", "test", "production"] = "local"
+
+    log_level: Literal[
+        "DEBUG", "INFO", "WARNING", "ERROR", "CRITICAL"
+    ] = "INFO"
+
+    supabase_db_url: str | None = Field(
+        default=None,
+        validation_alias="SUPABASE_DB_URL",
+        repr=False,
+    )
+
+    supabase_url: str | None = Field(
+        default=None,
+        validation_alias="SUPABASE_URL",
+    )
+
+    supabase_service_role_key: str | None = Field(
+        default=None,
+        validation_alias="SUPABASE_SERVICE_ROLE_KEY",
+        repr=False,
+    )
+
+    pinecone_api_key: str | None = Field(
+        default=None,
+        validation_alias="PINECONE_API_KEY",
+        repr=False,
+    )
+
+
+@lru_cache(maxsize=1)
+def get_settings() -> Settings:
+    """Load and cache environment variables and credentials."""
+    return Settings()
+
+
+@lru_cache(maxsize=1)
+def get_config() -> dict[str, Any]:
+    """Load and cache non-secret application configuration from YAML."""
+    with YAML_PATH.open(encoding="utf-8") as file:
+        config = yaml.safe_load(file)
+
+    if not isinstance(config, dict):
+        raise ValueError("Invalid YAML configuration")
+
+    return config
