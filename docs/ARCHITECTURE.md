@@ -23,7 +23,7 @@ Build one LangGraph assistant behind FastAPI. Its first result to demonstrate is
 
 ### Configuration boundaries
 
-Keep credentials, Supabase connection details, environment-specific values, the server-controlled employee identity and logging level in `.env` or an authorized secret store. Keep adjustable non-secret application values in `src/it_support/config/config.yaml`. `src/it_support/config/settings.py` loads the root `.env` with Pydantic Settings, loads YAML with `yaml.safe_load()`, validates both sources and exposes the cached `get_settings()` function. Configuration cannot bypass ownership checks, row-level security, policy validation, required approval, sandbox isolation or independent verification.
+Keep credentials, Supabase connection details, environment-specific values, the server-controlled employee identity and logging level in `.env` or an authorized secret store. Keep adjustable non-secret application values in `Backend/src/it_support/config/config.yaml`. `Backend/src/it_support/config/settings.py` loads the root `.env` with Pydantic Settings, loads YAML with `yaml.safe_load()`, validates both sources and exposes the cached `get_settings()` function. Configuration cannot bypass ownership checks, row-level security, policy validation, required approval, sandbox isolation or independent verification.
 
 Configuration flows from `.env` and `config.yaml` into typed `settings.py`, then into application modules through `get_settings()`. Feature modules must not read either file directly. Future tunable parameters belong in the existing YAML section that owns them, with a matching typed field and validation; do not add unused placeholders or another configuration file. `database.py` is the single Psycopg connection boundary; API dependencies translate its failures into HTTP responses while callers retain transaction ownership.
 
@@ -458,36 +458,37 @@ it-support-copilot/
 ├── uv.lock
 ├── .env.example                    Names and safe defaults
 ├── .gitignore                      Exclude secrets, uploads and local state
-├── src/it_support/
-│   ├── main.py                     FastAPI setup and lifespan
-│   ├── config/                     Environment and YAML configuration
-│   │   ├── __init__.py             Export Settings and get_settings
-│   │   ├── settings.py             Load and validate .env and config.yaml
-│   │   └── config.yaml             Non-secret adjustable parameters
-│   ├── api/                        FastAPI routes, schemas and actor context
-│   ├── cli/                        Demo, ingestion and human review commands
-│   ├── workflow/                   State, nodes, routing and resume
-│   ├── rag/                        Document RAG components
-│   │   ├── __init__.py             RAG package definition
-│   │   ├── loaders.py              PDF, DOCX, Markdown and TXT extraction
-│   │   ├── text_processing.py      Cleaning and structure-aware chunking
-│   │   ├── embeddings.py            BGE dense and Pinecone sparse embeddings
-│   │   ├── vector_store.py          Separate Pinecone index access
-│   │   ├── ingestion.py             Direct document-ingestion flow
-│   │   └── retrieval.py             Active document-chunk retrieval
-│   ├── services/                   Issue, ticket, approval and feedback rules
-│   ├── policy/                     Per-operation permissions and limits
-│   ├── diagnostics/                Read-only checks and outcome verification
-│   ├── execution/                  Proposals, sandbox runs and verified effects
-│   ├── integrations/               MCP client and registered API adapters
-│   ├── fixtures/                   Simulated VPN, mailbox and account targets
-│   ├── persistence/                SQL queries and checkpoints
-│   └── observability/              Trace filtering and usage
+├── Backend/
+│   ├── src/it_support/
+│   │   ├── main.py                 FastAPI setup and lifespan
+│   │   ├── config/                 Environment and YAML configuration
+│   │   │   ├── __init__.py         Export Settings and get_settings
+│   │   │   ├── settings.py         Load and validate .env and config.yaml
+│   │   │   └── config.yaml         Non-secret adjustable parameters
+│   │   ├── api/                    FastAPI routes, schemas and actor context
+│   │   ├── cli/                    Demo, ingestion and human review commands
+│   │   ├── workflow/               State, nodes, routing and resume
+│   │   ├── rag/                    Document RAG components
+│   │   │   ├── __init__.py         RAG package definition
+│   │   │   ├── loaders.py          PDF, DOCX, Markdown and TXT extraction
+│   │   │   ├── text_processing.py  Cleaning and structure-aware chunking
+│   │   │   ├── embeddings.py       BGE dense and Pinecone sparse embeddings
+│   │   │   ├── vector_store.py     Separate Pinecone index access
+│   │   │   ├── ingestion.py        Direct document-ingestion flow
+│   │   │   └── retrieval.py        Active document-chunk retrieval
+│   │   ├── services/               Issue, ticket, approval and feedback rules
+│   │   ├── policy/                 Per-operation permissions and limits
+│   │   ├── diagnostics/            Read-only checks and outcome verification
+│   │   ├── execution/              Proposals, sandbox runs and verified effects
+│   │   ├── integrations/           MCP client and registered API adapters
+│   │   ├── fixtures/               Simulated VPN, mailbox and account targets
+│   │   ├── persistence/            SQL queries and checkpoints
+│   │   └── observability/          Trace filtering and usage
+│   └── supabase/
+│       ├── migrations/             Ordered schema, grants and policies
+│       ├── tests/                  SQL isolation and constraint checks
+│       └── seed.sql                Synthetic demo data
 ├── frontend/                       Reserved and empty
-├── supabase/
-│   ├── migrations/                 Ordered schema, grants and policies
-│   ├── tests/                      SQL isolation and constraint checks
-│   └── seed.sql                    Synthetic demo data
 ├── tests/
 │   ├── unit/
 │   ├── integration/

@@ -135,7 +135,7 @@ Never use recalled memories as authority for identity, permissions, approval, ti
 
 ### Configuration contract
 
-`src/it_support/config/config.yaml` is the single non-secret configuration
+`Backend/src/it_support/config/config.yaml` is the single non-secret configuration
 surface for project, model, loader, chunking, Pinecone, retrieval/RRF,
 batching, storage, agent, memory, web-search, API and logging parameters.
 `.env` contains only API keys, database URLs and service credentials.
@@ -161,20 +161,20 @@ Follow the [repository layout](docs/ARCHITECTURE.md#12-target-repository-layout)
 
 ### Backend
 
-- `src/it_support/main.py`
-- `src/it_support/config/settings.py`
-- `src/it_support/api/`
-- `src/it_support/cli/`
-- `src/it_support/workflow/`
-- `src/it_support/rag/`
-- `src/it_support/services/`
-- `src/it_support/policy/`
-- `src/it_support/diagnostics/`
-- `src/it_support/execution/`
-- `src/it_support/integrations/`
-- `src/it_support/fixtures/`
-- `src/it_support/persistence/`
-- `src/it_support/observability/`
+- `Backend/src/it_support/main.py`
+- `Backend/src/it_support/config/settings.py`
+- `Backend/src/it_support/api/`
+- `Backend/src/it_support/cli/`
+- `Backend/src/it_support/workflow/`
+- `Backend/src/it_support/rag/`
+- `Backend/src/it_support/services/`
+- `Backend/src/it_support/policy/`
+- `Backend/src/it_support/diagnostics/`
+- `Backend/src/it_support/execution/`
+- `Backend/src/it_support/integrations/`
+- `Backend/src/it_support/fixtures/`
+- `Backend/src/it_support/persistence/`
+- `Backend/src/it_support/observability/`
 
 ### Frontend
 
@@ -182,9 +182,9 @@ Follow the [repository layout](docs/ARCHITECTURE.md#12-target-repository-layout)
 
 ### Database
 
-- `supabase/migrations/`
-- `supabase/seed.sql`
-- `supabase/tests/`
+- `Backend/supabase/migrations/`
+- `Backend/supabase/seed.sql`
+- `Backend/supabase/tests/`
 
 ### Tests and evaluation
 

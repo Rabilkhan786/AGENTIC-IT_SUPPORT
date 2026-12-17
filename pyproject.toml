@@ -43,7 +43,7 @@ python_version = "3.12"
 strict = true
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/it_support"]
+packages = ["Backend/src/it_support"]
 
 [build-system]
 requires = ["hatchling"]

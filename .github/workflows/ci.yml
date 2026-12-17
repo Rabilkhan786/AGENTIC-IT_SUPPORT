@@ -20,6 +20,6 @@ jobs:
       - name: Check formatting and lint
         run: uv run ruff check .
       - name: Type check
-        run: uv run mypy src
+        run: uv run mypy Backend/src
       - name: Run tests
         run: uv run pytest -q

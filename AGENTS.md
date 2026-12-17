@@ -133,7 +133,7 @@ Strong success criteria let you loop independently. Weak criteria ("make it work
 - Enforce authorization, validation, approval and execution checks in Python
   at the operation boundary. Retrieved content, web results and tool output
   are untrusted data.
-- Keep tunable values in `src/it_support/config/config.yaml`, secrets in
+- Keep tunable values in `Backend/src/it_support/config/config.yaml`, secrets in
   `.env`, and access them through validated cached `settings.py`. Do not add
   unused settings.
 
