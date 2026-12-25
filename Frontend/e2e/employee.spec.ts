@@ -35,6 +35,18 @@ test('Desktop & mobile AI Assistant layout, sidebar collapse, theme switch, and 
     await expect(
       page.getByRole('heading', { name: 'Hello! How can I help you today?' }),
     ).toBeVisible();
+    await expect(
+      page.getByRole('button', { name: /Windows Support/i }),
+    ).toBeVisible();
+    await expect(
+      page.getByRole('button', { name: /Network & Wi-Fi/i }),
+    ).toBeVisible();
+    await expect(
+      page.getByRole('button', { name: /Hardware Support/i }),
+    ).toBeVisible();
+    await expect(
+      page.getByRole('button', { name: /Software Support/i }),
+    ).toBeVisible();
 
     const composerBox = await page.getByTestId('chat-composer').boundingBox();
     expect(composerBox).not.toBeNull();
@@ -86,16 +98,30 @@ test('Desktop & mobile AI Assistant layout, sidebar collapse, theme switch, and 
     page.getByRole('heading', { name: 'Hello! How can I help you today?' }),
   ).toBeVisible();
 
-  // Send a markdown message and verify conversation interface
+  // Test SpotlightCard hover + click populates composer, Shift+Enter, and Enter submit
+  const windowsCard = page.getByRole('button', { name: /Windows Support/i });
+  await windowsCard.hover();
+  await windowsCard.click();
+
   const textarea = page.getByPlaceholder('How can I help you today?');
+  await expect(textarea).toHaveValue('I need help troubleshooting a Windows issue: ');
+
   await textarea.fill('Explain **closures** in JS');
-  await page.getByRole('button', { name: 'Send message' }).click();
+  await textarea.press('Shift+Enter');
+  await textarea.type('Line two');
+  await expect(
+    page.getByRole('heading', { name: 'Hello! How can I help you today?' }),
+  ).toBeVisible();
+  await textarea.press('Enter');
 
   await expect(
     page.getByRole('heading', { name: 'Hello! How can I help you today?' }),
   ).toBeHidden();
   await expect(
     page.getByLabel('Conversation messages').getByText('closures'),
+  ).toBeVisible();
+  await expect(
+    page.getByLabel('Conversation messages').getByText('Line two'),
   ).toBeVisible();
 
   expect(consoleErrors).toEqual([]);

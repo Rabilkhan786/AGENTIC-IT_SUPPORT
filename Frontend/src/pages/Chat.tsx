@@ -4,8 +4,11 @@ import { RecentArtifacts } from '@/components/Artifacts/RecentArtifacts';
 import { ChatComposer } from '@/components/Chat/ChatComposer';
 import { ChatHeader } from '@/components/Chat/ChatHeader';
 import { ChatMessages } from '@/components/Chat/ChatMessages';
+import { SupportCategories } from '@/components/Chat/SupportCategories';
 import { WelcomeScreen } from '@/components/Chat/WelcomeScreen';
 import type { ThemeMode } from '@/components/Common/ThemeToggle';
+import AnimatedContent from '@/components/ReactBits/AnimatedContent';
+import FadeContent from '@/components/ReactBits/FadeContent';
 import {
   Sidebar,
   type SidebarNavSection,
@@ -131,6 +134,12 @@ export function Chat() {
     setAttachments([]);
     setApiNotice(null);
     setIsGenerating(false);
+    setFocusTrigger((prev) => prev + 1);
+  }
+
+  function handleSelectCategory(prompt: string) {
+    setActiveNav('chat');
+    setInputValue(prompt);
     setFocusTrigger((prev) => prev + 1);
   }
 
@@ -322,31 +331,46 @@ export function Chat() {
 
         {activeNav !== 'chat' ? (
           <main className="flex min-h-0 flex-1 flex-col overflow-y-auto px-4 py-8 sm:px-6">
-            <div className="mx-auto w-full max-w-[720px] rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-6">
-              <h1 className="text-lg font-semibold text-[var(--text-primary)]">
-                {SECTION_COPY[activeNav].title}
-              </h1>
-              <p className="mt-2 text-sm leading-6 text-[var(--text-secondary)]">
-                {SECTION_COPY[activeNav].description}
-              </p>
-              <button
-                type="button"
-                onClick={handleNewChat}
-                className="mt-5 inline-flex min-h-[40px] items-center rounded-xl bg-[var(--accent)] px-4 py-2 text-xs font-medium text-white transition-colors hover:bg-[var(--accent-hover)] sm:text-sm"
-              >
-                New Chat
-              </button>
-            </div>
+            <AnimatedContent
+              key={activeNav}
+              trigger="mount"
+              distance={10}
+              duration={0.3}
+              className="mx-auto w-full max-w-[720px]"
+            >
+              <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-6">
+                <h1 className="text-lg font-semibold text-[var(--text-primary)]">
+                  {SECTION_COPY[activeNav].title}
+                </h1>
+                <p className="mt-2 text-sm leading-6 text-[var(--text-secondary)]">
+                  {SECTION_COPY[activeNav].description}
+                </p>
+                <button
+                  type="button"
+                  onClick={handleNewChat}
+                  className="mt-5 inline-flex min-h-[40px] items-center rounded-xl bg-[var(--accent)] px-4 py-2 text-xs font-medium text-white transition-colors hover:bg-[var(--accent-hover)] sm:text-sm"
+                >
+                  New Chat
+                </button>
+              </div>
+            </AnimatedContent>
           </main>
         ) : hasMessages ? (
           <main className="flex min-h-0 flex-1 flex-col">
             <div className="min-h-0 flex-1 overflow-y-auto px-4 py-4 sm:px-6">
-              <ChatMessages
-                messages={messages}
-                apiNotice={apiNotice}
-                onRegenerateLast={() => void handleRegenerateLast()}
-                isGenerating={isGenerating}
-              />
+              <AnimatedContent
+                key={`chat-${activeSessionId ?? 'active'}`}
+                trigger="mount"
+                distance={8}
+                duration={0.28}
+              >
+                <ChatMessages
+                  messages={messages}
+                  apiNotice={apiNotice}
+                  onRegenerateLast={() => void handleRegenerateLast()}
+                  isGenerating={isGenerating}
+                />
+              </AnimatedContent>
             </div>
 
             <div className="shrink-0 bg-[var(--bg-main)] px-4 pt-2 pb-[max(16px,env(safe-area-inset-bottom))] sm:px-6">
@@ -372,7 +396,13 @@ export function Chat() {
           </main>
         ) : (
           <main className="flex min-h-0 flex-1 flex-col overflow-y-auto px-4 pb-[max(20px,env(safe-area-inset-bottom))] sm:px-6">
-            <div className="mx-auto my-auto flex w-full max-w-[720px] flex-col gap-6 py-6 sm:gap-7">
+            <AnimatedContent
+              key="welcome-view"
+              trigger="mount"
+              distance={8}
+              duration={0.3}
+              className="mx-auto my-auto flex w-full max-w-[720px] flex-col gap-5 py-6 sm:gap-6"
+            >
               <WelcomeScreen />
 
               <ChatComposer
@@ -394,11 +424,16 @@ export function Chat() {
                 focusTrigger={focusTrigger}
               />
 
+              <SupportCategories
+                theme={theme}
+                onSelectCategory={handleSelectCategory}
+              />
+
               <RecentArtifacts
                 artifacts={artifacts}
                 onSelectArtifact={(item) => setPreviewArtifact(item)}
               />
-            </div>
+            </AnimatedContent>
           </main>
         )}
       </div>
@@ -410,27 +445,34 @@ export function Chat() {
           aria-label={previewArtifact.title}
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4"
         >
-          <div className="w-full max-w-md rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-sidebar)] p-5">
-            <div className="flex items-center justify-between gap-3">
-              <h2 className="truncate text-sm font-semibold text-[var(--text-primary)]">
-                {previewArtifact.title}
-              </h2>
-              <button
-                type="button"
-                onClick={() => setPreviewArtifact(null)}
-                aria-label="Close artifact preview"
-                className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-[var(--text-secondary)] hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)]"
-              >
-                <X className="h-4 w-4" />
-              </button>
+          <FadeContent
+            trigger="mount"
+            effect="fade"
+            duration={0.22}
+            className="w-full max-w-md"
+          >
+            <div className="w-full rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-sidebar)] p-5">
+              <div className="flex items-center justify-between gap-3">
+                <h2 className="truncate text-sm font-semibold text-[var(--text-primary)]">
+                  {previewArtifact.title}
+                </h2>
+                <button
+                  type="button"
+                  onClick={() => setPreviewArtifact(null)}
+                  aria-label="Close artifact preview"
+                  className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-[var(--text-secondary)] hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)]"
+                >
+                  <X className="h-4 w-4" />
+                </button>
+              </div>
+              <p className="mt-1 text-xs text-[var(--text-secondary)]">
+                Modified {previewArtifact.updatedAt}
+              </p>
+              <div className="mt-4 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-3 font-mono text-xs text-[var(--text-primary)]">
+                {previewArtifact.preview}
+              </div>
             </div>
-            <p className="mt-1 text-xs text-[var(--text-secondary)]">
-              Modified {previewArtifact.updatedAt}
-            </p>
-            <div className="mt-4 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-3 font-mono text-xs text-[var(--text-primary)]">
-              {previewArtifact.preview}
-            </div>
-          </div>
+          </FadeContent>
         </div>
       )}
     </div>

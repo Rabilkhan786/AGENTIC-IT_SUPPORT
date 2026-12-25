@@ -8,7 +8,6 @@ import yaml
 from pydantic import Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
-
 PROJECT_ROOT = Path(__file__).resolve().parents[3]
 YAML_PATH = Path(__file__).with_name("config.yaml")
 
@@ -68,6 +67,6 @@ def get_config() -> dict[str, Any]:
         config = yaml.safe_load(file)
 
     if not isinstance(config, dict):
-        raise ValueError("Invalid YAML configuration")
+        raise TypeError("Invalid YAML configuration")
 
     return config

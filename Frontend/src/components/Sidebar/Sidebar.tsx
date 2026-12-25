@@ -238,7 +238,7 @@ export function Sidebar({
     <>
       <aside
         aria-label="Sidebar"
-        className={`hidden h-full shrink-0 border-r border-[var(--border-subtle)] transition-[width] duration-150 md:block ${
+        className={`hidden h-full shrink-0 border-r border-[var(--border-subtle)] transition-[width] duration-200 ease-out md:block ${
           collapsed ? 'w-[60px]' : 'w-[250px]'
         }`}
       >

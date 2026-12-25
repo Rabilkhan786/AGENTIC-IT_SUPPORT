@@ -31,6 +31,18 @@ describe('AI Assistant Desktop & Mobile Workspace', () => {
       screen.getByRole('heading', { name: 'Hello! How can I help you today?' }),
     ).toBeInTheDocument();
     expect(
+      screen.getByRole('button', { name: /Windows Support/i }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole('button', { name: /Network & Wi-Fi/i }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole('button', { name: /Hardware Support/i }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole('button', { name: /Software Support/i }),
+    ).toBeInTheDocument();
+    expect(
       screen.getByPlaceholderText('How can I help you today?'),
     ).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Select project' })).toBeInTheDocument();
@@ -141,5 +153,19 @@ describe('AI Assistant Desktop & Mobile Workspace', () => {
       name: 'Recent artifacts',
     });
     expect(within(artifactsSection).getByText('summary.txt')).toBeInTheDocument();
+  });
+
+  it('populates the composer when clicking an IT support SpotlightCard', async () => {
+    const user = userEvent.setup();
+    render(
+      <MemoryRouter initialEntries={['/']}>
+        <AppRoutes />
+      </MemoryRouter>,
+    );
+
+    await user.click(screen.getByRole('button', { name: /Network & Wi-Fi/i }));
+    expect(
+      screen.getByPlaceholderText('How can I help you today?'),
+    ).toHaveValue('I need help with a Network or Wi-Fi problem: ');
   });
 });

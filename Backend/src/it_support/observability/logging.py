@@ -7,7 +7,6 @@ from datetime import UTC, datetime
 
 from it_support.config.settings import Settings
 
-
 SAFE_FIELDS = ("request_id", "event", "status", "duration_ms")
 HANDLER_NAME = "it-support-json"
 

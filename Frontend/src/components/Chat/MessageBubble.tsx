@@ -1,5 +1,6 @@
 import { Fragment, useState, type ReactNode } from 'react';
 import { Check, Copy, Paperclip, RotateCcw } from 'lucide-react';
+import FadeContent from '@/components/ReactBits/FadeContent';
 import type { ChatMessage } from '@/services/chatApi';
 
 export interface MessageBubbleProps {
@@ -44,7 +45,7 @@ function highlightCodeLine(line: string): ReactNode {
   return tokens.map((token, idx) => {
     if (CODE_KEYWORDS.has(token)) {
       return (
-        <span key={idx} className="text-[#D97757]">
+        <span key={idx} className="text-[var(--accent)]">
           {token}
         </span>
       );
@@ -148,18 +149,60 @@ function MarkdownContent({ content }: { content: string }) {
       nodes.push(
         <div key={`txt-${i}`} className="space-y-2.5">
           {lines.map((line, lineIdx) => {
+            const stepMatch = /^(\d+)\.\s+(.*)$/.exec(line);
+            if (stepMatch) {
+              const stepNum = stepMatch[1];
+              const stepBody = stepMatch[2] ?? '';
+              return (
+                <FadeContent
+                  key={lineIdx}
+                  trigger="mount"
+                  effect="fade"
+                  duration={0.28}
+                  delay={Math.min(lineIdx * 0.05, 0.35)}
+                >
+                  <div className="flex items-start gap-2.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] px-3 py-2.5">
+                    <span
+                      aria-hidden="true"
+                      className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-[var(--accent)]/40 bg-[var(--accent)]/15 text-[11px] font-semibold text-[var(--accent)]"
+                    >
+                      {stepNum}
+                    </span>
+                    <p className="min-w-0 flex-1 whitespace-pre-wrap break-words">
+                      {renderInlineMarkdown(stepBody)}
+                    </p>
+                  </div>
+                </FadeContent>
+              );
+            }
             if (line.startsWith('### ')) {
               return (
-                <h3 key={lineIdx} className="pt-1 text-base font-semibold">
-                  {renderInlineMarkdown(line.slice(4))}
-                </h3>
+                <FadeContent
+                  key={lineIdx}
+                  trigger="mount"
+                  effect="fade"
+                  duration={0.26}
+                  delay={Math.min(lineIdx * 0.04, 0.25)}
+                >
+                  <h3 className="pt-1 text-base font-semibold">
+                    {renderInlineMarkdown(line.slice(4))}
+                  </h3>
+                </FadeContent>
               );
             }
             if (line.startsWith('## ')) {
               return (
-                <h2 key={lineIdx} className="pt-1 text-lg font-semibold">
-                  {renderInlineMarkdown(line.slice(3))}
-                </h2>
+                <FadeContent
+                  key={lineIdx}
+                  trigger="mount"
+                  effect="fade"
+                  duration={0.26}
+                  delay={Math.min(lineIdx * 0.04, 0.25)}
+                >
+                  <h2 className="pt-1 text-lg font-semibold">
+                    {renderInlineMarkdown(line.slice(3))}
+                  </h2>
+                </FadeContent>
               );
             }
             if (line.startsWith('- ') || line.startsWith('* ')) {
@@ -188,7 +231,11 @@ function MarkdownContent({ content }: { content: string }) {
     const lang = parts[i + 1];
     const code = parts[i + 2];
     if (code !== undefined) {
-      nodes.push(<CodeBlock key={`code-${i}`} language={lang ?? ''} code={code} />);
+      nodes.push(
+        <FadeContent key={`code-${i}`} trigger="mount" effect="fade" duration={0.3}>
+          <CodeBlock language={lang ?? ''} code={code} />
+        </FadeContent>,
+      );
     }
   }
 
@@ -196,8 +243,8 @@ function MarkdownContent({ content }: { content: string }) {
 }
 
 /**
- * ChatGPT-style conversation message: right-aligned blue user pill and
- * clean borderless assistant prose directly on the main canvas.
+ * Conversation message with right-aligned blue user pill and borderless
+ * assistant prose revealing troubleshooting steps smoothly with FadeContent.
  */
 export function MessageBubble({
   message,
@@ -222,66 +269,70 @@ export function MessageBubble({
 
   if (isUser) {
     return (
-      <div className="group ml-auto flex max-w-[85%] flex-col items-end gap-2 sm:max-w-[75%]">
-        {message.attachments && message.attachments.length > 0 && (
-          <ul className="flex flex-wrap justify-end gap-2">
-            {message.attachments.map((file) => (
-              <li
-                key={file.id}
-                className="inline-flex items-center gap-1.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] px-3 py-2 text-xs text-[var(--text-primary)]"
-              >
-                <Paperclip
-                  className="h-3.5 w-3.5 text-[var(--text-secondary)]"
-                  aria-hidden="true"
-                />
-                <span className="max-w-[180px] truncate">{file.name}</span>
-              </li>
-            ))}
-          </ul>
-        )}
+      <FadeContent trigger="mount" effect="fade" duration={0.28}>
+        <div className="group ml-auto flex max-w-[85%] flex-col items-end gap-2 sm:max-w-[75%]">
+          {message.attachments && message.attachments.length > 0 && (
+            <ul className="flex flex-wrap justify-end gap-2">
+              {message.attachments.map((file) => (
+                <li
+                  key={file.id}
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] px-3 py-2 text-xs text-[var(--text-primary)]"
+                >
+                  <Paperclip
+                    className="h-3.5 w-3.5 text-[var(--text-secondary)]"
+                    aria-hidden="true"
+                  />
+                  <span className="max-w-[180px] truncate">{file.name}</span>
+                </li>
+              ))}
+            </ul>
+          )}
 
-        {message.content && (
-          <div className="rounded-3xl bg-[var(--user-bubble)] px-5 py-2.5 text-[15px] leading-6 text-[var(--user-bubble-text)]">
-            <p className="whitespace-pre-wrap break-words">{message.content}</p>
-          </div>
-        )}
-      </div>
+          {message.content && (
+            <div className="rounded-3xl bg-[var(--user-bubble)] px-5 py-2.5 text-[15px] leading-6 text-[var(--user-bubble-text)]">
+              <p className="whitespace-pre-wrap break-words">{message.content}</p>
+            </div>
+          )}
+        </div>
+      </FadeContent>
     );
   }
 
   return (
-    <div className="group w-full">
-      <div className="text-[15px] leading-7 text-[var(--text-primary)]">
-        <MarkdownContent content={message.content} />
-      </div>
+    <FadeContent trigger="mount" effect="fade" duration={0.34}>
+      <div className="group w-full">
+        <div className="text-[15px] leading-7 text-[var(--text-primary)]">
+          <MarkdownContent content={message.content} />
+        </div>
 
-      <div className="mt-2 flex items-center gap-1">
-        <button
-          type="button"
-          onClick={() => void handleCopyMessage()}
-          aria-label="Copy response"
-          title="Copy response"
-          className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-[var(--text-secondary)] transition-colors hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)]"
-        >
-          {copied ? (
-            <Check className="h-4 w-4 text-emerald-400" />
-          ) : (
-            <Copy className="h-4 w-4" />
-          )}
-        </button>
-        {onRegenerate && (
+        <div className="mt-2 flex items-center gap-1">
           <button
             type="button"
-            onClick={onRegenerate}
-            disabled={isGenerating}
-            aria-label="Regenerate response"
-            title="Regenerate response"
-            className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-[var(--text-secondary)] transition-colors hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)] disabled:opacity-40"
+            onClick={() => void handleCopyMessage()}
+            aria-label="Copy response"
+            title="Copy response"
+            className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-[var(--text-secondary)] transition-colors hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)]"
           >
-            <RotateCcw className="h-4 w-4" />
+            {copied ? (
+              <Check className="h-4 w-4 text-emerald-400" />
+            ) : (
+              <Copy className="h-4 w-4" />
+            )}
           </button>
-        )}
+          {onRegenerate && (
+            <button
+              type="button"
+              onClick={onRegenerate}
+              disabled={isGenerating}
+              aria-label="Regenerate response"
+              title="Regenerate response"
+              className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-[var(--text-secondary)] transition-colors hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)] disabled:opacity-40"
+            >
+              <RotateCcw className="h-4 w-4" />
+            </button>
+          )}
+        </div>
       </div>
-    </div>
+    </FadeContent>
   );
 }

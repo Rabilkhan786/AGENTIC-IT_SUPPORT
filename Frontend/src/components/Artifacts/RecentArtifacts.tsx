@@ -1,6 +1,8 @@
 import { FolderOpen, X } from 'lucide-react';
 import { useState } from 'react';
 import { ArtifactCard } from '@/components/Artifacts/ArtifactCard';
+import AnimatedContent from '@/components/ReactBits/AnimatedContent';
+import FadeContent from '@/components/ReactBits/FadeContent';
 import type { ArtifactItem } from '@/services/chatApi';
 
 export interface RecentArtifactsProps {
@@ -18,10 +20,14 @@ export function RecentArtifacts({
   const [viewAllOpen, setViewAllOpen] = useState(false);
 
   return (
-    <section
-      aria-labelledby="recent-artifacts-heading"
+    <AnimatedContent
+      trigger="mount"
+      distance={10}
+      delay={0.22}
+      duration={0.38}
       className="mx-auto w-full max-w-[720px]"
     >
+      <section aria-labelledby="recent-artifacts-heading">
       <div className="mb-3 flex items-center justify-between">
         <h2
           id="recent-artifacts-heading"
@@ -74,41 +80,49 @@ export function RecentArtifacts({
           aria-label="All artifacts"
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4"
         >
-          <div className="w-full max-w-lg rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-sidebar)] p-4 sm:p-5">
-            <div className="mb-3 flex items-center justify-between">
-              <h3 className="text-sm font-semibold text-[var(--text-primary)]">
-                All artifacts
-              </h3>
-              <button
-                type="button"
-                onClick={() => setViewAllOpen(false)}
-                aria-label="Close artifacts dialog"
-                className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-[var(--text-secondary)] hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)]"
-              >
-                <X className="h-4 w-4" />
-              </button>
-            </div>
-            {artifacts.length === 0 ? (
-              <p className="py-6 text-center text-xs text-[var(--text-secondary)]">
-                No artifacts available yet.
-              </p>
-            ) : (
-              <div className="grid max-h-[60vh] grid-cols-1 gap-3 overflow-y-auto sm:grid-cols-2">
-                {artifacts.map((artifact) => (
-                  <ArtifactCard
-                    key={artifact.id}
-                    artifact={artifact}
-                    onSelect={(item) => {
-                      setViewAllOpen(false);
-                      onSelectArtifact(item);
-                    }}
-                  />
-                ))}
+          <FadeContent
+            trigger="mount"
+            effect="fade"
+            duration={0.22}
+            className="w-full max-w-lg"
+          >
+            <div className="w-full rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-sidebar)] p-4 sm:p-5">
+              <div className="mb-3 flex items-center justify-between">
+                <h3 className="text-sm font-semibold text-[var(--text-primary)]">
+                  All artifacts
+                </h3>
+                <button
+                  type="button"
+                  onClick={() => setViewAllOpen(false)}
+                  aria-label="Close artifacts dialog"
+                  className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-[var(--text-secondary)] hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)]"
+                >
+                  <X className="h-4 w-4" />
+                </button>
               </div>
-            )}
-          </div>
+              {artifacts.length === 0 ? (
+                <p className="py-6 text-center text-xs text-[var(--text-secondary)]">
+                  No artifacts available yet.
+                </p>
+              ) : (
+                <div className="grid max-h-[60vh] grid-cols-1 gap-3 overflow-y-auto sm:grid-cols-2">
+                  {artifacts.map((artifact) => (
+                    <ArtifactCard
+                      key={artifact.id}
+                      artifact={artifact}
+                      onSelect={(item) => {
+                        setViewAllOpen(false);
+                        onSelectArtifact(item);
+                      }}
+                    />
+                  ))}
+                </div>
+              )}
+            </div>
+          </FadeContent>
         </div>
       )}
-    </section>
+      </section>
+    </AnimatedContent>
   );
 }

@@ -15,10 +15,6 @@ from it_support.api.dependencies import (
 )
 from it_support.api.schema import (
     ConversationCreate,
-    ConversationCreated,
-    ConversationDetail,
-    ConversationSummary,
-    TurnAccepted,
     TurnRequest,
 )
 from it_support.conversations import (
@@ -29,7 +25,6 @@ from it_support.conversations import (
     load_conversation,
     submit_turn,
 )
-
 
 router = APIRouter(
     prefix="/conversations",

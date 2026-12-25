@@ -6,7 +6,6 @@ from it_support.api.routes import router as conversation_router
 from it_support.config.settings import get_config, get_settings
 from it_support.observability.logging import configure_logging
 
-
 config = get_config()
 
 configure_logging(get_settings())
