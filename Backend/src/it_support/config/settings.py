@@ -8,8 +8,7 @@ import yaml
 from pydantic import Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
-
-PROJECT_ROOT = Path(__file__).resolve().parents[3]
+PROJECT_ROOT = Path(__file__).resolve().parents[4]
 YAML_PATH = Path(__file__).with_name("config.yaml")
 
 
@@ -23,13 +22,45 @@ class Settings(BaseSettings):
         populate_by_name=True,
     )
 
+    @classmethod
+    def settings_customise_sources(
+        cls,
+        settings_cls: type[BaseSettings],
+        init_settings: Any,
+        env_settings: Any,
+        dotenv_settings: Any,
+        file_secret_settings: Any,
+    ) -> tuple[Any, ...]:
+        """Prefer the project dotenv file so stale process secrets cannot win."""
+        return (
+            init_settings,
+            dotenv_settings,
+            env_settings,
+            file_secret_settings,
+        )
+
     server_actor_id: str | None = None
+
+    reviewer_actor_id: str | None = Field(
+        default=None,
+        validation_alias="REVIEWER_ACTOR_ID",
+        repr=False,
+    )
+
+    reviewer_auth_token: str | None = Field(
+        default=None,
+        validation_alias="REVIEWER_AUTH_TOKEN",
+        repr=False,
+    )
 
     environment: Literal["local", "test", "production"] = "local"
 
-    log_level: Literal[
-        "DEBUG", "INFO", "WARNING", "ERROR", "CRITICAL"
-    ] = "INFO"
+    frontend_origin: str = Field(
+        default="http://localhost:5173",
+        validation_alias="IT_SUPPORT_FRONTEND_ORIGIN",
+    )
+
+    log_level: Literal["DEBUG", "INFO", "WARNING", "ERROR", "CRITICAL"] = "INFO"
 
     supabase_db_url: str | None = Field(
         default=None,
@@ -54,6 +85,35 @@ class Settings(BaseSettings):
         repr=False,
     )
 
+    groq_api_key: str | None = Field(
+        default=None,
+        validation_alias="GROQ_API_KEY",
+        repr=False,
+    )
+
+    tavily_api_key: str | None = Field(
+        default=None,
+        validation_alias="TAVILY_API_KEY",
+        repr=False,
+    )
+
+    langsmith_api_key: str | None = Field(
+        default=None,
+        validation_alias="LANGSMITH_API_KEY",
+        repr=False,
+    )
+
+    langsmith_project: str = Field(
+        default="enterprise-it-support-copilot",
+        validation_alias="LANGSMITH_PROJECT",
+    )
+
+    github_personal_access_token: str | None = Field(
+        default=None,
+        validation_alias="GITHUB_PERSONAL_ACCESS_TOKEN",
+        repr=False,
+    )
+
 
 @lru_cache(maxsize=1)
 def get_settings() -> Settings:
@@ -68,6 +128,6 @@ def get_config() -> dict[str, Any]:
         config = yaml.safe_load(file)
 
     if not isinstance(config, dict):
-        raise ValueError("Invalid YAML configuration")
+        raise TypeError("Invalid YAML configuration")
 
     return config

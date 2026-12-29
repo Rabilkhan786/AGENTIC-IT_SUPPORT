@@ -38,7 +38,7 @@ export function ChatHeader({
       <div className="hidden items-center gap-2 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-secondary)] px-3 py-1 text-xs text-[var(--text-secondary)] md:inline-flex">
         <span>AI Assistant</span>
         <span aria-hidden="true">·</span>
-        <span className="text-[var(--text-primary)]">Workspace</span>
+        <span className="text-[var(--text-primary)]">IT Support</span>
       </div>
 
       <div className="flex items-center gap-1">

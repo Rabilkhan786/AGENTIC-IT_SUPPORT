@@ -33,21 +33,12 @@ def clean_documents(
     pdf_pages = [
         document.page_content.strip().splitlines()
         for document in selected
-        if document.metadata.get("file_type") == "pdf"
-        and document.page_content.strip()
+        if document.metadata.get("file_type") == "pdf" and document.page_content.strip()
     ]
 
-    headers = Counter(
-        page[0].strip()
-        for page in pdf_pages
-        if len(page) > 2
-    )
+    headers = Counter(page[0].strip() for page in pdf_pages if len(page) > 2)
 
-    footers = Counter(
-        page[-1].strip()
-        for page in pdf_pages
-        if len(page) > 2
-    )
+    footers = Counter(page[-1].strip() for page in pdf_pages if len(page) > 2)
 
     cleaned = []
 
@@ -56,7 +47,6 @@ def clean_documents(
         lines = text.splitlines()
 
         if document.metadata.get("file_type") == "pdf" and len(lines) > 2:
-
             if headers[lines[0].strip()] > 1:
                 lines.pop(0)
 
@@ -65,6 +55,7 @@ def clean_documents(
 
         text = "\n".join(lines)
 
+        text = re.sub(r"(?m)^[^\w\r\n]*(?:\r?\n|$)", "", text)
         text = re.sub(r"[ \t]+\n", "\n", text)
         text = re.sub(r"\n{3,}", "\n\n", text).strip()
 
@@ -118,11 +109,8 @@ def chunk_document(
     prepared = []
 
     for document in documents:
-
         if document.metadata.get("file_type") == "md":
-            sections = markdown_splitter.split_text(
-                document.page_content
-            )
+            sections = markdown_splitter.split_text(document.page_content)
 
             for section in sections:
                 heading = next(
@@ -142,16 +130,17 @@ def chunk_document(
         else:
             prepared.append(document)
 
-    chunks = splitter.split_documents(prepared)
+    chunks = [
+        chunk
+        for chunk in splitter.split_documents(prepared)
+        if re.search(r"\w", chunk.page_content)
+    ]
 
     for index, chunk in enumerate(chunks, start=1):
-        chunk.metadata["anchor"] = (
-            chunk.metadata.get("section_heading")
-            or (
-                f"page-{chunk.metadata['page_number']}"
-                if "page_number" in chunk.metadata
-                else f"chunk-{index}"
-            )
+        chunk.metadata["anchor"] = chunk.metadata.get("section_heading") or (
+            f"page-{chunk.metadata['page_number']}"
+            if "page_number" in chunk.metadata
+            else f"chunk-{index}"
         )
 
     return chunks

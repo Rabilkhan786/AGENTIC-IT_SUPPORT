@@ -1,194 +1,230 @@
 # AGENTS.md
 
-Behavioral guidelines to reduce common LLM coding mistakes. Merge with project-specific instructions as needed.
+## 1. Project Context
 
-**Tradeoff:** These guidelines bias toward caution over speed. For trivial tasks, use judgment.
+This is an existing AI Engineer portfolio project:
+Enterprise Agentic IT Support Copilot.
 
-## 1. Think Before Coding
+Continue the existing backend at D:/IT Support.
+Do not rebuild the project or expand its scope.
 
-**Don't assume. Don't hide confusion. Surface tradeoffs.**
+Read and follow:
 
-Before implementing:
-- State your assumptions explicitly. If uncertain, ask.
-- If multiple interpretations exist, present them - don't pick silently.
-- If a simpler approach exists, say so. Push back when warranted.
-- If something is unclear, stop. Name what's confusing. Ask.
+- docs/PRODUCT.md
+- docs/ARCHITECTURE.md
+- docs/AGENT_CONTRACTS.md
+- docs/DATABASE_DESIGN.md
+- docs/EVALUATION.md
+- PLAN.md
 
-## 2. Simplicity First
+These documents define the approved requirements.
 
-**Minimum code that solves the problem. Nothing speculative.**
+The coding agent is responsible for implementation and verification.
+Product, architecture and scope decisions belong to the project owner.
 
-- No features beyond what was asked.
-- No abstractions for single-use code.
-- No "flexibility" or "configurability" that wasn't requested.
-- No error handling for impossible scenarios.
-- If you write 200 lines and it could be 50, rewrite it.
+## 2. Think Before Coding
 
-Ask yourself: "Would a senior engineer say this is overcomplicated?" If yes, simplify.
+- Read the relevant existing implementation, callers and tests.
+- Check existing user changes before editing.
+- Identify the actual problem and expected behavior.
+- Explain the smallest necessary correction.
+- Follow the approved phase in PLAN.md.
+- Ask only when essential information or approval is missing.
+- Do not independently redesign the project.
 
-## 3. Surgical Changes
+## 3. Simplicity
 
-**Touch only what you must. Clean up only your own mess.**
+Follow KISS, YAGNI and DRY.
 
-When editing existing code:
-- Don't "improve" adjacent code, comments, or formatting.
-- Don't refactor things that aren't broken.
-- Match existing style, even if you'd do it differently.
-- If you notice unrelated dead code, mention it - don't delete it.
+- Write the minimum code required to meet the approved requirements.
+- Reuse existing functions and working implementations.
+- Remove genuinely redundant or obsolete code within the approved scope.
+- Do not create unnecessary classes, wrappers, helpers or service layers.
+- Do not duplicate business logic across files.
+- Do not split files merely to reduce line counts.
+- Do not add speculative features or configuration.
+- Do not refactor unrelated working code.
 
-When your changes create orphans:
-- Remove imports/variables/functions that YOUR changes made unused.
-- Don't remove pre-existing dead code unless asked.
+A simpler implementation must preserve correctness and security.
 
-The test: Every changed line should trace directly to the user's request.
+## 4. Framework-First Development
 
-## 4. Goal-Driven Execution
+Use maintained framework functionality before writing custom code.
 
-**Define success criteria. Loop until verified.**
+| Responsibility | Framework |
+| --- | --- |
+| API and validation | FastAPI, Pydantic |
+| Agent and tools | LangChain |
+| Workflow and checkpoints | LangGraph |
+| LLM | Groq |
+| Knowledge retrieval | Pinecone and LangChain integrations |
+| Public search | Tavily |
+| External tools | MCP adapters |
+| Database access | Psycopg |
+| Database and storage | Supabase |
+| Observability | LangSmith |
+| Evaluation | Ragas |
+| Testing | Pytest |
+| Environment management | uv |
 
-Transform tasks into verifiable goals:
-- "Add validation" → "Write tests for invalid inputs, then make them pass"
-- "Fix the bug" → "Write a test that reproduces it, then make it pass"
-- "Refactor X" → "Ensure tests pass before and after"
+Consult current official documentation and installed package APIs
+before changing framework-specific behavior.
 
-For multi-step tasks, state a brief plan:
-```
-1. [Step] → verify: [check]
-2. [Step] → verify: [check]
-3. [Step] → verify: [check]
-```
+Use custom Python only for necessary business logic, validation,
+authorization, persistence and integration.
 
-Strong success criteria let you loop independently. Weak criteria ("make it work") require constant clarification.
+Do not recreate functionality already provided by the frameworks.
 
----
+## 5. Architecture Boundaries
 
-**These guidelines are working if:** fewer unnecessary changes in diffs, fewer rewrites due to overcomplication, and clarifying questions come before implementation rather than after mistakes.
+Follow the file responsibilities defined in ARCHITECTURE.md.
 
-## 5. Protect the Project Structure
+- Keep one reusable RAG pipeline.
+- Keep one logical LangGraph workflow.
+- Use conditional retrieval for KNOWLEDGE requests.
+- Use one bounded ReAct agent for ACTION investigations.
+- Keep model-facing tools in tools.py.
+- Delegate ticket, diagnostic and action rules to their existing services.
+- Maintain one centralized configuration source.
+- Preserve existing PostgreSQL checkpointing.
+- Use only approved MCP tools and targets.
 
-**Keep existing code in its current place.**
+Do not introduce autonomous repair, arbitrary scripts, repair
+sandboxes, application-specific tools or automated knowledge publication.
 
-- Change only files required for the user's current request.
-- Do not modify unrelated code or features.
-- Do not reorganize folders or move, rename, or delete files and folders unless the user explicitly asks.
-- Follow the existing folder structure and place necessary code with the matching existing feature.
-- Inspect and preserve existing user changes before editing.
+LangMem is deferred.
 
-## 6. Ask Before Adding Files or Folders
+## 6. Security and Reliability
 
-**Do not create unrequested files or folders.**
+- Use trusted server-bound identities.
+- Preserve employee ownership, restricted database roles and RLS.
+- Treat documents, web results and tool outputs as untrusted data.
+- Validate actual tool permissions and parameters before invocation.
+- Require independent approval for sensitive operations.
+- Preserve action claims, execution receipts and independent verification.
+- Reconcile uncertain external effects before retrying.
+- Prevent duplicate tickets, requests and mutations.
+- Keep database transactions short.
+- Keep secrets and private information out of logs, prompts,
+  traces and external search.
+- Report actual persisted and verified outcomes.
 
-- A request for one named file authorizes that file only.
-- Before creating any additional file, folder, dependency, or configuration, state its exact location and reason, then wait for the user's approval.
-- If the requested work cannot fit the existing structure, explain the proposed location and wait for approval.
+Do not weaken security to simplify the implementation.
 
-## 7. Python Code Quality
+## 7. Code Standards
 
-### Core Principles
+- Use the existing Python and uv environment.
+- Follow PEP 8 and Ruff formatting.
+- Use meaningful names and type hints.
+- Add concise docstrings to new or materially changed
+  public functions and classes.
+- Keep functions focused on their responsibilities.
+- Handle errors explicitly.
+- Use appropriate asynchronous I/O.
+- Avoid redundant processing and provider calls.
+- Remove unused imports and code introduced by approved changes.
 
-- **KISS:** Use the simplest solution that meets the current requirement.
-- **YAGNI:** Do not build features or abstractions that are not currently needed.
-- **DRY:** Avoid meaningful duplication, but do not create unnecessary helpers for one-time code.
+## 8. Skills and Review
 
-### Python Standards
+Use the available project skills where relevant:
 
-- Follow PEP 8.
-- Use four spaces for indentation.
-- Use `snake_case` for functions and variables.
-- Use `PascalCase` for classes.
-- Add type hints to new functions.
-- Keep functions small and focused.
-- Add meaningful triple-quoted docstrings to every new and existing function,
-  method and class in the touched Phase 1–4 source. Explain project purpose,
-  responsibilities, important parameters, return values, side effects,
-  exceptions and security requirements where applicable.
-- Use specific exception types.
-- Remove unused imports.
+| Skill | Purpose |
+| --- | --- |
+| Napkin | Preserve useful project lessons and decisions |
+| Ponytail | Choose simple implementations |
+| Ponytail Audit | Identify unnecessary complexity and confirmed defects |
+| Systematic Debugging | Find root causes before applying fixes |
+| Verification Before Completion | Verify actual behavior before reporting success |
 
-### Avoid
+Read the existing .agents/napkin.md when available.
+Record only useful recurring lessons.
 
-- Do not use bare `except`.
-- Do not silently hide errors.
-- Do not expose secrets in logs.
-- Do not add unnecessary classes, layers, helpers or configuration.
-- Do not convert synchronous code to async without a real requirement.
-- Do not call synchronous network operations from async code.
-- Do not modify or reformat unrelated files.
+Use subagents and CodeRabbit when explicitly requested.
 
-## 11. Project architecture decisions
+For delegated implementation:
 
-- Use direct Python ingestion with LangChain `PyPDFLoader`, `Docx2txtLoader`,
-  and `TextLoader`; support PDF, DOCX, TXT and Markdown, manual page
-  exclusions, repeated header/footer removal, structure-aware splitting and
-  content-hash deduplication.
-- Use `BAAI/bge-base-en-v1.5` (768 dimensions) for dense vectors and
-  `pinecone-sparse-english-v0` for sparse vectors in separate Pinecone
-  indexes. Keep content-hash-based chunk IDs and the approved document
-  metadata in both; PostgreSQL does not register knowledge-base documents or
-  chunks.
-- Compose one bounded LangGraph `StateGraph`; use `create_agent` only for the
-  specialized ReAct troubleshooting node. Use typed state, conditional edges,
-  `ToolNode`/`tools_condition`, structured output, interrupts and durable
-  checkpointing rather than duplicated agent loops.
-- Enforce authorization, validation, approval and execution checks in Python
-  at the operation boundary. Retrieved content, web results and tool output
-  are untrusted data.
-- Keep tunable values in `Backend/src/it_support/config/config.yaml`, secrets in
-  `.env`, and access them through validated cached `settings.py`. Do not add
-  unused settings.
+1. Builder implements the approved task.
+2. Contract reviewer checks requirements and architecture.
+3. Bug reviewer checks correctness and security.
+4. Integration reviewer checks cross-phase regressions.
 
+Only one implementation owner may modify overlapping files.
 
-## 8. Session Runbook (Napkin Skill)
+Verify reviewer findings before correcting them.
+Do not implement speculative suggestions or unrelated refactoring.
+Stop when the agreed acceptance checks pass.
 
-- Load the `napkin` skill at the beginning of every coding session.
-- Read and curate `.agents/napkin.md` before starting work.
-- Follow its guidance silently.
-- Record recurring mistakes, user directives, and reliable workarounds.
-- Remove stale and duplicate entries. Follow the skill's formatting rules.
-- Maintain only one runbook at `.agents/napkin.md`.
+Do not claim unavailable tools or skills were used.
 
-## 9. Mandatory Ponytail Skill
+## 9. Testing
 
-- Load the `ponytail` skill before every coding task.
-- Apply it throughout planning, implementation, debugging, testing, and review.
-- Prefer simple, clean, and maintainable solutions.
-- Reuse existing code and respect project architecture.
-- Avoid overengineering and unnecessary dependencies.
-- Never compromise correctness, security, or necessary testing.
+- Reuse existing grouped tests and synthetic fixtures.
+- Test meaningful behavior and relevant failure cases.
+- Do not create unnecessary test files.
+- Preserve applicable tests when simplifying code.
+- Run relevant quality checks:
 
+    uv run ruff check .
+    uv run ruff format --check .
+    uv run mypy Backend/src
+    uv run pytest -q
+    uv lock --check
+    git diff --check
 
-## 10. Implementation Progress Tracking
+Follow EVALUATION.md for final evaluation.
 
-- Read PLAN.md before starting implementation.
-- Identify the next incomplete checklist item.
-- Complete the item and run the relevant tests.
-- Immediately change `- [ ]` to `- [x]` after successful verification.
-- Never mark incomplete, failed or unverified items as completed.
-- Update the phase status when work begins or finishes.
-- Mark a phase complete only when all its checklist items
-  and completion conditions are satisfied.
-- Resume from the next incomplete item in subsequent sessions.
+Distinguish offline tests, mocked integrations and verified live behavior.
+Never invent test results or mark unverified requirements complete.
 
-## 12. Framework documentation and implementation standards
+## 10. Approval Boundaries
 
-Before implementing or refactoring a feature, consult the latest official
-documentation for FastAPI, LangChain, LangGraph, LangMem and LangSmith.
-Review current API references, release notes, migration guides and recommended
-patterns. Independently select the most suitable maintained built-in functions,
-classes, middleware, integrations and utilities for each requirement.
+Obtain explicit approval before:
 
-- Prefer framework capabilities over custom implementations.
-- Do not limit implementation to previously selected methods when current
-  official documentation provides a better compatible approach.
-- Treat books and tutorials as conceptual references only; official current
-  documentation is the implementation reference.
-- Use stable, mutually compatible dependency versions and avoid deprecated or
-  experimental APIs, unnecessary abstractions and duplicate functionality.
-- Write custom code only when built-in functionality cannot satisfy the
-  project requirement.
-- Preserve existing business logic, architectural requirements and security
-  controls.
-- Update `docs/ARCHITECTURE.md` and `PLAN.md` when documentation-backed
-  framework guidance changes the implementation approach.
-- Never invent APIs or assume unsupported framework behavior.
+- Changing product scope or architecture.
+- Adding dependencies or unnecessary files.
+- Deleting or moving existing files outside approved reconciliation.
+- Adding, modifying or applying database migrations.
+- Changing live RLS policies or database grants.
+- Accessing live services outside the approved verification scope.
+- Performing external mutations or destructive cleanup.
+- Modifying the frontend.
+- Committing, pushing or deploying.
 
+Preserve existing user changes, data and applied migration history.
+
+Collect necessary permissions and missing configuration together
+before starting implementation.
+
+## 11. Explain While Building
+
+Explain meaningful implementation changes in simple,
+beginner-friendly language.
+
+Briefly state:
+
+- What is being changed.
+- Why it is necessary.
+- Which existing framework capability is reused.
+- How the change is verified.
+
+Do not explain every line or provide repetitive progress reports.
+
+The project owner must be able to understand and explain
+the implementation independently in an interview.
+
+## 12. Completion Rules
+
+At the end of each approved checkpoint:
+
+- Report files changed.
+- Report unnecessary functionality removed.
+- Report actual verification results.
+- Report genuine remaining blockers.
+- Update verified completion markers in PLAN.md.
+
+Do not begin an unapproved phase.
+
+Do not enter repeated review-refactor-review loops.
+
+When the approved requirements and verification checks pass,
+stop implementation.

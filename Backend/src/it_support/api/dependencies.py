@@ -1,15 +1,19 @@
 """Provide request-level database access and employee authorization."""
 
+import secrets
 from collections.abc import Iterator
 from typing import Annotated
 
 import psycopg
 from fastapi import Depends, HTTPException
+from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from psycopg import Connection
 
 from it_support.api.schema import TurnRequest
 from it_support.config.settings import Settings, get_settings
 from it_support.database import connect_database
+
+_reviewer_bearer = HTTPBearer(auto_error=False)
 
 
 def get_current_employee_id(
@@ -37,7 +41,7 @@ def get_database_connection(
 
     try:
         connection = connect_database(settings)
-    except psycopg.Error as error:
+    except (psycopg.Error, ValueError) as error:
         raise HTTPException(
             status_code=503,
             detail="Restricted database access is unavailable",
@@ -46,6 +50,7 @@ def get_database_connection(
     try:
         yield connection
     finally:
+        connection.rollback()
         connection.close()
 
 
@@ -68,7 +73,7 @@ def get_current_employee(
 ) -> dict[str, str]:
     """Verify the configured employee and establish database identity."""
     connection.execute(
-        "SELECT set_config('app.employee_id', %s, true)",
+        "SELECT set_config('app.employee_id', %s, false)",
         (employee_id,),
     )
 
@@ -93,6 +98,8 @@ def get_current_employee(
             detail="Employee is inactive",
         )
 
+    connection.commit()
+
     return {
         "employee_id": row[0],
         "role": row[1],
@@ -107,45 +114,38 @@ def get_current_turn_employee(
     return get_current_employee(employee_id, connection)
 
 
-def get_current_employee_devices(
-    employee: Annotated[dict[str, str], Depends(get_current_employee)],
+def get_current_reviewer(
+    settings: Annotated[Settings, Depends(get_settings)],
+    credentials: Annotated[
+        HTTPAuthorizationCredentials | None, Depends(_reviewer_bearer)
+    ],
     connection: Annotated[Connection, Depends(get_database_connection)],
-) -> list[dict[str, object]]:
-    """Retrieve device specifications belonging to the current employee."""
-    rows = connection.execute(
+) -> dict[str, str]:
+    """Authenticate the configured development reviewer before setting database identity."""
+    if not settings.reviewer_actor_id or not settings.reviewer_auth_token:
+        raise HTTPException(
+            status_code=503,
+            detail="Reviewer authentication is not configured",
+        )
+    if credentials is None or credentials.scheme.lower() != "bearer":
+        raise HTTPException(status_code=401, detail="Reviewer authentication required")
+    if not secrets.compare_digest(
+        credentials.credentials, settings.reviewer_auth_token
+    ):
+        raise HTTPException(status_code=401, detail="Reviewer authentication failed")
+    connection.execute(
+        "SELECT set_config('app.employee_id', %s, false)",
+        (settings.reviewer_actor_id,),
+    )
+    row = connection.execute(
         """
-        SELECT
-            id::text,
-            name,
-            manufacturer,
-            model,
-            operating_system,
-            os_version,
-            processor,
-            ram_capacity_mb,
-            storage_capacity_gb,
-            storage_type,
-            system_architecture
-        FROM public.devices
-        WHERE employee_id = %s
-        ORDER BY id
+        SELECT id::text, role, is_active
+        FROM public.employees
+        WHERE id = %s
         """,
-        (employee["employee_id"],),
-    ).fetchall()
-
-    return [
-        {
-            "device_id": row[0],
-            "name": row[1],
-            "manufacturer": row[2],
-            "model": row[3],
-            "operating_system": row[4],
-            "os_version": row[5],
-            "processor": row[6],
-            "ram_capacity_mb": row[7],
-            "storage_capacity_gb": row[8],
-            "storage_type": row[9],
-            "system_architecture": row[10],
-        }
-        for row in rows
-    ]
+        (settings.reviewer_actor_id,),
+    ).fetchone()
+    if row is None or row[1] != "reviewer" or not row[2]:
+        raise HTTPException(status_code=403, detail="Reviewer is not authorized")
+    connection.commit()
+    return {"employee_id": row[0], "role": row[1]}

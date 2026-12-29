@@ -1,0 +1,37 @@
+{
+  "cases_total": 120,
+  "knowledge_cases": 24,
+  "behavioral_cases": 96,
+  "systems": [
+    "basic_rag",
+    "agentic_rag"
+  ],
+  "retrieval_ablations": [
+    "dense",
+    "sparse",
+    "hybrid",
+    "hybrid_no_rerank"
+  ],
+  "ragas_metrics": [
+    "faithfulness",
+    "answer_relevancy"
+  ],
+  "not_applicable_metrics": [
+    "context_precision",
+    "context_recall"
+  ],
+  "budget": {
+    "limit": 200,
+    "total_lower_bound": 312,
+    "guarded_total_with_adaptive_and_retries": 552,
+    "additional_required": 112,
+    "guarded_additional_required": 352
+  },
+  "execution": "blocked_by_budget",
+  "limitations": [
+    "relevant_sources contains no verified chunk IDs",
+    "workflow cases require existing behavioral tests",
+    "LangSmith authorization is independent of local measurements"
+  ],
+  "status": "blocked_before_provider_calls"
+}

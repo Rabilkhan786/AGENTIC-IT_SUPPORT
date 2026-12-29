@@ -1,24 +1,20 @@
 import { useEffect, useRef, useState } from 'react';
-import { ChevronsUpDown, Trash2 } from 'lucide-react';
+import { ChevronsUpDown } from 'lucide-react';
 import { ThemeToggle, type ThemeMode } from '@/components/Common/ThemeToggle';
 
 export interface UserProfileProps {
   collapsed?: boolean;
   theme: ThemeMode;
   onToggleTheme: () => void;
-  onClearChats: () => void;
-  hasSessions: boolean;
 }
 
 /**
- * Bottom sidebar account summary with theme settings and workspace actions.
+ * Bottom sidebar employee summary with the available theme setting.
  */
 export function UserProfile({
   collapsed = false,
   theme,
   onToggleTheme,
-  onClearChats,
-  hasSessions,
 }: UserProfileProps) {
   const [menuOpen, setMenuOpen] = useState(false);
   const rootRef = useRef<HTMLDivElement | null>(null);
@@ -60,18 +56,6 @@ export function UserProfile({
             Settings
           </div>
           <ThemeToggle theme={theme} onToggle={onToggleTheme} />
-          <button
-            type="button"
-            disabled={!hasSessions}
-            onClick={() => {
-              onClearChats();
-              setMenuOpen(false);
-            }}
-            className="mt-1 flex min-h-[38px] w-full items-center gap-2 rounded-lg px-2.5 py-1.5 text-left text-xs font-medium text-[var(--text-secondary)] transition-colors hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)] disabled:cursor-not-allowed disabled:opacity-40 sm:text-[13px]"
-          >
-            <Trash2 className="h-4 w-4" aria-hidden="true" />
-            Clear recent chats
-          </button>
         </div>
       )}
 
@@ -94,10 +78,10 @@ export function UserProfile({
           {!collapsed && (
             <span className="min-w-0 leading-tight">
               <span className="block truncate text-[13px] font-medium text-[var(--text-primary)]">
-                Workspace User
+                Employee
               </span>
               <span className="block truncate text-[11px] text-[var(--text-secondary)]">
-                Standard plan
+                IT Support employee
               </span>
             </span>
           )}

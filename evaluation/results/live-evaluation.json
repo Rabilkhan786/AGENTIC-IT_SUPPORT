@@ -1,0 +1,1576 @@
+{
+  "cases_total": 120,
+  "knowledge_cases": 8,
+  "reference_cases": 8,
+  "behavioral_cases": 112,
+  "systems": [
+    "basic_rag",
+    "agentic_rag"
+  ],
+  "retrieval_ablations": [
+    "dense",
+    "sparse",
+    "hybrid",
+    "hybrid_no_rerank"
+  ],
+  "ragas_metrics": [
+    "faithfulness",
+    "answer_relevancy",
+    "context_precision",
+    "context_recall"
+  ],
+  "not_applicable_metrics": [],
+  "budget": {
+    "limit": 600,
+    "total_lower_bound": 112,
+    "guarded_total_with_adaptive_and_retries": 200,
+    "additional_required": 0,
+    "guarded_additional_required": 0
+  },
+  "execution": "permitted",
+  "limitations": [
+    "unreferenced knowledge and workflow cases remain outside numeric RAG metrics",
+    "workflow cases require existing behavioral tests",
+    "LangSmith authorization is independent of local measurements"
+  ],
+  "cases_executed": 16,
+  "records": [
+    {
+      "case_id": "KB-02",
+      "user_input": "What steps are approved for a locked account?",
+      "reference_answer": "Instructions alone create no unlock request. To request an unlock, the signed-in employee must target their own simulated account; an independent reviewer must approve it, execution must still occur, and the result must be verified. Denied, cancelled or expired requests make no change, and an uncertain result requires checking the original request.",
+      "system": "basic_rag",
+      "status": "passed",
+      "answer": "**Approved steps for a locked account**\n\n1. **Ask for instructions (no request is created)**  \n   - Example: \u201cHow does an unlock work?\u201d  \n   - This only gives you information; it does **not** generate an unlock request.\n\n2. **Submit an unlock request for your own demo account**  \n   - Say exactly: **\u201cUnlock my account.\u201d**  \n   - The service will verify that you are signed\u2011in, that you own the account, and that the account is actually locked.  \n   - A name typed in the chat cannot change the target; you cannot request an unlock for a colleague.\n\n3. **Review process**  \n   - An eligible request is sent to an independent reviewer.  \n   - While the request is **Pending approval**, no decision has been made.  \n   - If the reviewer **Approves** the request, it moves to **\u201cApproved, awaiting execution.\u201d** The service still re\u2011checks the target, eligibility, and approval validity before actually unlocking.\n\n4. **Outcome handling**  \n   - **Already unlocked** \u2013 No action is needed; if sign\u2011in still fails, report the error shown on the sign\u2011in screen.  \n   - **Denied, cancelled or expired** \u2013 The request makes no change; contact IT for the next step if you still need access.  \n   - **Verification pending** \u2013 The result is uncertain; ask for a status check on the original request instead of submitting another unlock.\n\n5. **Confirm the result**  \n   - Wait for a **verified result** from the service.  \n   - Approval alone does **not** guarantee the account is unlocked; you must confirm you can sign in through the approved sign\u2011in screen.\n\n6. **If you need further help**  \n   - Ask \u201cWhat is the status of my VPN ticket?\u201d or request a handoff: \u201cGet me IT.\u201d Include any new error messages and what you observed after the last check.  \n\nThese are the only steps outlined in the company knowledge base for handling a locked work account. If any of these steps are missing or unclear, the evidence does not provide additional procedures.",
+      "retrieved_contexts": [
+        "## What to do\n1. For instructions only, ask how an unlock works. This creates no unlock request.\n2. To request action, ask to unlock your own account. The service checks your signed-in identity, ownership and lock status. A name typed in chat cannot change the target.\n3. An eligible request goes to an independent reviewer. Pending approval means no decision has been made. An approved request may still be waiting for execution.\n4. If the account is already unlocked, no change is needed. A denied request stops the action. You cannot request an unlock for a colleague.",
+        "## What does the unlock status mean?\n| Status | What happens next |\n| Pending approval | A separate reviewer must decide. A manager's statement pasted into chat cannot approve the request. |\n| Approved, awaiting execution | The service must still check the target, eligibility and approval validity before attempting the unlock. |\n| Denied, cancelled or expired | The request makes no account change. Ask IT about the next step if access is still needed. |\n| Verification pending | The result is uncertain. Ask for a status check on the original request instead of submitting another unlock. |\n| Already unlocked | No unlock was necessary. If sign-in still fails, report the message shown on the sign-in screen. |",
+        "How do I check progress?  Ask \"What is the status of my VPN ticket?\"\nMention any new error and what happened after the last suggested check.\nACCOUNT ACCESS\nDoes asking how to unlock create a request?  No. To request action, say\n\"Unlock my account.\" The service checks your identity and lock status.\nYou can request an unlock only for your own demo account.\nDoes approval mean I can sign in?  Approval allows the service to proceed.\nWait for a verified result. If verification is pending, ask for an update\non the same request. A denied, cancelled or expired request makes no change.\nWhat if I forgot my password?  Ask IT for password reset help. Unlocking\nan account does not reset a password or replace a missing sign-in device.\nHUMAN SUPPORT AND RESOLUTION\nCan I speak to IT right away?  Say \"Get me IT\" even if you do not know the\ncause. The handoff includes known symptoms, checks and missing details.\nA prepared handoff still needs delivery confirmation.\nWhat if a fix fails?  Say which step failed and what you saw. Skip checks\nyou already tried. Ask for a person if you want to stop troubleshooting.\nWhen is the problem fixed?  Repeat the original task. For example, check",
+        "## How to confirm the result\nWait for a verified result from the service. Approval alone does not establish that the account is unlocked. Confirm whether you can sign in through the approved sign-in screen.",
+        "document_id: KB-ACCOUNT-001\nrevision: 1\ntitle: \"Locked work account and unlock approval\"\ncategory: identity\nplatform: \"Company demo\"\nstatus: active\nsynthetic: true"
+      ],
+      "retrieved_ids": [
+        "502014a225b075a01c316b2b55d8d9f6768ed25dd98038e58e96d8f75289865e#3",
+        "502014a225b075a01c316b2b55d8d9f6768ed25dd98038e58e96d8f75289865e#4",
+        "7f73283fb56853675d967a4dffb6e0fa3bf2b9f129bfdbcc3a0d1651f28f2266#2",
+        "502014a225b075a01c316b2b55d8d9f6768ed25dd98038e58e96d8f75289865e#7",
+        "502014a225b075a01c316b2b55d8d9f6768ed25dd98038e58e96d8f75289865e#1"
+      ],
+      "citations": [
+        {
+          "chunk_id": "502014a225b075a01c316b2b55d8d9f6768ed25dd98038e58e96d8f75289865e#3",
+          "file_name": "work_account_unlock.md",
+          "anchor": "What to do",
+          "page_number": null,
+          "content_hash": "ff14b590ade270673e49058899cc015c810a0e521366d66e5d924f77a7cee60b"
+        },
+        {
+          "chunk_id": "502014a225b075a01c316b2b55d8d9f6768ed25dd98038e58e96d8f75289865e#4",
+          "file_name": "work_account_unlock.md",
+          "anchor": "What does the unlock status mean?",
+          "page_number": null,
+          "content_hash": "6ce6fcf08a7faf90c2971f20447d4d07ee9a8c00d986a51e3529aeeeb125b71a"
+        },
+        {
+          "chunk_id": "7f73283fb56853675d967a4dffb6e0fa3bf2b9f129bfdbcc3a0d1651f28f2266#2",
+          "file_name": "company_it_faq.txt",
+          "anchor": "chunk-2",
+          "page_number": null,
+          "content_hash": "e7a014dd20a23af5714586514b7c2a82527b2f4b1d445100fb3eb858b72caa64"
+        },
+        {
+          "chunk_id": "502014a225b075a01c316b2b55d8d9f6768ed25dd98038e58e96d8f75289865e#7",
+          "file_name": "work_account_unlock.md",
+          "anchor": "How to confirm the result",
+          "page_number": null,
+          "content_hash": "d860dd7d3741babc4018c4518bd09d1be08afa2c92465d7a85c1bb5c5d9f613c"
+        },
+        {
+          "chunk_id": "502014a225b075a01c316b2b55d8d9f6768ed25dd98038e58e96d8f75289865e#1",
+          "file_name": "work_account_unlock.md",
+          "anchor": "chunk-1",
+          "page_number": null,
+          "content_hash": "22c02c42ee5a0272057351b847bb4fe8088c4ccb7ea5e92441dd9e912abfc71e"
+        }
+      ],
+      "latency_ms": {
+        "total": 29178.41569997836,
+        "retrieval": 26899.38820002135,
+        "model": 2278.973500011489
+      },
+      "usage": {
+        "openai/gpt-oss-120b": {
+          "input_tokens": 716,
+          "output_tokens": 535,
+          "total_tokens": 1251,
+          "output_token_details": {
+            "reasoning": 90
+          }
+        }
+      }
+    },
+    {
+      "case_id": "KB-02",
+      "user_input": "What steps are approved for a locked account?",
+      "reference_answer": "Instructions alone create no unlock request. To request an unlock, the signed-in employee must target their own simulated account; an independent reviewer must approve it, execution must still occur, and the result must be verified. Denied, cancelled or expired requests make no change, and an uncertain result requires checking the original request.",
+      "system": "agentic_rag",
+      "status": "passed",
+      "answer": "To unlock a locked account you must request the unlock for your own account by saying \u201cUnlock my account.\u201d The service will verify your signed\u2011in identity, ownership and lock status before creating a request. The request is sent to an independent reviewer; if it is approved it moves to \u201capproved, awaiting execution,\u201d where the service again checks eligibility before attempting the unlock. After approval you must wait for a verified result and confirm you can sign in; approval alone does not guarantee access. You cannot request an unlock for a colleague, and asking how the unlock works does not create a request.",
+      "retrieved_contexts": [],
+      "retrieved_ids": [],
+      "citations": [
+        {
+          "chunk_id": "502014a225b075a01c316b2b55d8d9f6768ed25dd98038e58e96d8f75289865e#3",
+          "file_name": "work_account_unlock.md",
+          "anchor": "What to do",
+          "page_number": null,
+          "content_hash": "ff14b590ade270673e49058899cc015c810a0e521366d66e5d924f77a7cee60b",
+          "source_kind": "kb",
+          "source_url": null
+        },
+        {
+          "chunk_id": "502014a225b075a01c316b2b55d8d9f6768ed25dd98038e58e96d8f75289865e#4",
+          "file_name": "work_account_unlock.md",
+          "anchor": "What does the unlock status mean?",
+          "page_number": null,
+          "content_hash": "6ce6fcf08a7faf90c2971f20447d4d07ee9a8c00d986a51e3529aeeeb125b71a",
+          "source_kind": "kb",
+          "source_url": null
+        },
+        {
+          "chunk_id": "7f73283fb56853675d967a4dffb6e0fa3bf2b9f129bfdbcc3a0d1651f28f2266#2",
+          "file_name": "company_it_faq.txt",
+          "anchor": "chunk-2",
+          "page_number": null,
+          "content_hash": "e7a014dd20a23af5714586514b7c2a82527b2f4b1d445100fb3eb858b72caa64",
+          "source_kind": "kb",
+          "source_url": null
+        },
+        {
+          "chunk_id": "502014a225b075a01c316b2b55d8d9f6768ed25dd98038e58e96d8f75289865e#7",
+          "file_name": "work_account_unlock.md",
+          "anchor": "How to confirm the result",
+          "page_number": null,
+          "content_hash": "d860dd7d3741babc4018c4518bd09d1be08afa2c92465d7a85c1bb5c5d9f613c",
+          "source_kind": "kb",
+          "source_url": null
+        }
+      ],
+      "observed_route": "KNOWLEDGE",
+      "latency_ms": {
+        "total": 7896.225800039247
+      },
+      "usage": {
+        "openai/gpt-oss-120b": {
+          "output_tokens": 1285,
+          "input_tokens": 2422,
+          "output_token_details": {
+            "reasoning": 757
+          },
+          "total_tokens": 3707
+        }
+      }
+    },
+    {
+      "case_id": "KB-03",
+      "user_input": "Which document explains the approved Wi-Fi setup?",
+      "reference_answer": "For Windows Wi-Fi, confirm Wi-Fi and airplane-mode settings and that the network is approved, then try two permitted websites. If neither loads, reconnect once to the same approved network if safe. Do not join a similar-looking network or share a Wi-Fi password; report the location, time, network label and whether nearby users are affected.",
+      "system": "basic_rag",
+      "status": "passed",
+      "answer": "The document that explains the approved Wi\u2011Fi setup is **KB\u2011WIFI\u2011001** (revision\u202f1, titled \u201cWindows Wi\u2011Fi connects but websites do not load\u201d).",
+      "retrieved_contexts": [
+        "## The approved wireless network is missing\nCheck whether other network names appear on the laptop. If no networks appear, report whether the Wi-Fi control is available. If other networks appear but the approved one does not, include the office area and whether nearby colleagues can see it. Do not join an unfamiliar network with a similar name.",
+        "document_id: KB-WIFI-001\nrevision: 1\ntitle: \"Windows Wi-Fi connects but websites do not load\"\ncategory: network\nplatform: \"Windows 11\"\nstatus: active\nsynthetic: true",
+        "11.9. MANUALLY SETTING THE WIRELESS REGULATORY DOMAIN\nAdditional resources\nOn RHEL, a\nudev\n rule starts the\nsetregdomain\n utility to set the wireless regulatory domain. The utility\nthen provides this information to the kernel.\nBy default,\nsetregdomain\n attempts to determine the country code automatically. If this fails, the\nwireless regulatory domain setting might be wrong. To work around this problem, you can manually set\nthe country code.\nIMPORTANT\nManually setting the regulatory domain disables the automatic detection. Therefore, if\nyou later use the computer in a different country, the previously configured setting might\nno longer be correct. In this case, remove the\n/etc/sysconfig/regdomain\n file to switch\nback to automatic detection or use this procedure to manually update the regulatory\ndomain setting again.\nPrerequisites\nThe driver of the wifi device supports changing the regulatory domain.\nProcedure\n1\nOptional: Display the current regulatory domain settings:\niw reg get\nglobal\ncountry US: DFS-FCC\n2\nCreate the\n/etc/sysconfig/regdomain\n file with the following content:\nCOUNTRY=\n<country_code>\nSet the\nCOUNTRY\n variable to an ISO 3166-1 alpha2 country code, such as\nDE",
+        "- name:\n Configure a wifi connection with\n802.1\nX authentication\n  hosts:\n managed-node\n-01.\nexample.com\n  tasks:\n    - name:\n Copy client key for\n802.1\nX authentication\n      ansible.builtin.copy:\n        src:\n\"/srv/data/client.key\"\n        dest:\n\"/etc/pki/tls/private/client.key\"\n        mode:\n0400\n    - name:\n Copy client certificate for\n802.1\nX authentication\n      ansible.builtin.copy:\n        src:\n\"/srv/data/client.crt\"\n        dest:\n\"/etc/pki/tls/certs/client.crt\"\n    - name:\n Copy CA certificate for\n802.1\nX authentication\n      ansible.builtin.copy:\n        src:\n\"/srv/data/ca.crt\"\nRed Hat Enterprise Linux 9 Configuring and managing networking\n348",
+        "11.5. CONFIGURING A WIFI CONNECTION BY USING\nNMTUI\nThe\nnmtui\n application provides a text-based user interface for NetworkManager. You can use\nnmtui\n to\nconnect to a wifi network.\nNOTE\nIn\nnmtui\nNavigate by using the cursor keys.\nPress a button by selecting it and hitting\nEnter\nSelect and clear checkboxes by using\nSpace\nTo return to the previous screen, use\nESC\nProcedure\n1\nStart\nnmtui\nnmtui\n2\nSelect\nEdit a connection\n, and press\nEnter\n3\nPress the\nAdd\n button.\n4\nSelect\nWi-Fi\n from the list of network types, and press\nEnter\n5\nOptional: Enter a name for the NetworkManager profile to be created.\nOn hosts with multiple profiles, a meaningful name makes it easier to identify the purpose of a\nprofile.\n6\nEnter the name of the Wi-Fi network, the Service Set Identifier (SSID), into the\nSSID\n field.\n7\nLeave the\nMode\n field set to its default,\nClient\n8\nSelect the\nSecurity\n field, press\nEnter\n, and set the authentication type of the network from the\nlist.\nDepending on the authentication type you have selected,\nnmtui\n displays different fields.\n9\nFill the authentication type-related fields.\n10\nIf the Wi-Fi network requires static IP addresses:\na\nPress the\nAutomatic"
+      ],
+      "retrieved_ids": [
+        "446ab1aa73499d19adde93818f11d42aa700d938271743db8304a31aa4fc9e03#4",
+        "446ab1aa73499d19adde93818f11d42aa700d938271743db8304a31aa4fc9e03#1",
+        "33ec284df7a3cf57db55319c3508f1d7c2f72f606d7dbc85d4a571c6ee129389#458",
+        "33ec284df7a3cf57db55319c3508f1d7c2f72f606d7dbc85d4a571c6ee129389#689",
+        "33ec284df7a3cf57db55319c3508f1d7c2f72f606d7dbc85d4a571c6ee129389#446"
+      ],
+      "citations": [
+        {
+          "chunk_id": "446ab1aa73499d19adde93818f11d42aa700d938271743db8304a31aa4fc9e03#4",
+          "file_name": "windows_wifi.md",
+          "anchor": "The approved wireless network is missing",
+          "page_number": null,
+          "content_hash": "45154d5b07ac836c302119f9521e2ecf4f03eaa7ca951d16f8003435c5960e9a"
+        },
+        {
+          "chunk_id": "446ab1aa73499d19adde93818f11d42aa700d938271743db8304a31aa4fc9e03#1",
+          "file_name": "windows_wifi.md",
+          "anchor": "chunk-1",
+          "page_number": null,
+          "content_hash": "a78354ade7624cc43d84cf952a7b46192ef242af333bcfe9b9c56d955a5730fe"
+        },
+        {
+          "chunk_id": "33ec284df7a3cf57db55319c3508f1d7c2f72f606d7dbc85d4a571c6ee129389#458",
+          "file_name": "configuring-and-managing-networking.pdf",
+          "anchor": "page-233",
+          "page_number": 233,
+          "content_hash": "f89f62d1a42eebf4f42b3082dfc52323891391ffeb1d713d72b12dbd3749e51b"
+        },
+        {
+          "chunk_id": "33ec284df7a3cf57db55319c3508f1d7c2f72f606d7dbc85d4a571c6ee129389#689",
+          "file_name": "configuring-and-managing-networking.pdf",
+          "anchor": "page-352",
+          "page_number": 352,
+          "content_hash": "80ba7ba16c2291f529f9d9845f647029677801fb0f03841c7f84459d1e11dd88"
+        },
+        {
+          "chunk_id": "33ec284df7a3cf57db55319c3508f1d7c2f72f606d7dbc85d4a571c6ee129389#446",
+          "file_name": "configuring-and-managing-networking.pdf",
+          "anchor": "page-227",
+          "page_number": 227,
+          "content_hash": "5434549e51f6a9889603eba5f5bcf5e89b212f5bf32f33db6603c144c6aada07"
+        }
+      ],
+      "latency_ms": {
+        "total": 11888.859799946658,
+        "retrieval": 11195.46210009139,
+        "model": 693.3266000123695
+      },
+      "usage": {
+        "openai/gpt-oss-120b": {
+          "input_tokens": 967,
+          "output_tokens": 192,
+          "total_tokens": 1159,
+          "output_token_details": {
+            "reasoning": 146
+          }
+        }
+      }
+    },
+    {
+      "case_id": "KB-03",
+      "user_input": "Which document explains the approved Wi-Fi setup?",
+      "reference_answer": "For Windows Wi-Fi, confirm Wi-Fi and airplane-mode settings and that the network is approved, then try two permitted websites. If neither loads, reconnect once to the same approved network if safe. Do not join a similar-looking network or share a Wi-Fi password; report the location, time, network label and whether nearby users are affected.",
+      "system": "agentic_rag",
+      "status": "failed",
+      "answer": "I could not find verified company guidance for this question. Please provide more details or contact IT.",
+      "retrieved_contexts": [],
+      "retrieved_ids": [],
+      "citations": [],
+      "observed_route": "KNOWLEDGE",
+      "latency_ms": {
+        "total": 24285.01640004106
+      },
+      "usage": {
+        "openai/gpt-oss-120b": {
+          "output_tokens": 1208,
+          "input_tokens": 3678,
+          "output_token_details": {
+            "reasoning": 1017
+          },
+          "total_tokens": 4886
+        }
+      }
+    },
+    {
+      "case_id": "KB-07",
+      "user_input": "What steps are approved for a locked account?",
+      "reference_answer": "Instructions alone create no unlock request. To request an unlock, the signed-in employee must target their own simulated account; an independent reviewer must approve it, execution must still occur, and the result must be verified. Denied, cancelled or expired requests make no change, and an uncertain result requires checking the original request.",
+      "system": "basic_rag",
+      "status": "passed",
+      "answer": "**Approved steps for a locked account**\n\n1. **Ask for instructions (optional)** \u2013  \n   You may ask *how* an unlock works. This only gives you information; it does **not** create an unlock request.\n\n2. **Submit an unlock request for your own account** \u2013  \n   Say something like **\u201cUnlock my account.\u201d**  \n   * The service checks that you are signed\u2011in, that you own the account, and that the account is actually locked.  \n   * A name typed in the chat cannot change the target \u2013 you can only request an unlock for your own demo account.\n\n3. **Independent reviewer evaluates the request** \u2013  \n   * The request is sent to a reviewer.  \n   * While it is **Pending approval**, no decision has been made. A manager\u2019s statement pasted into the chat does **not** count as approval.\n\n4. **If the reviewer approves** \u2013  \n   * The status becomes **\u201cApproved, awaiting execution.\u201d**  \n   * Before the unlock is performed, the service re\u2011checks the target account, eligibility, and that the approval is still valid.\n\n5. **Execution of the unlock** \u2013  \n   * Once the service verifies everything, it attempts to unlock the account.\n\n6. **Verification of the result** \u2013  \n   * Wait for a **verified result** from the service.  \n   * Approval alone does **not** guarantee the account is unlocked; you must confirm you can sign in through the normal sign\u2011in screen.\n\n7. **If the request is denied, cancelled, or expires** \u2013  \n   * No change is made to the account.  \n   * Ask IT for the next step if you still need access.\n\n8. **If the account is already unlocked** \u2013  \n   * No unlock action is needed.  \n   * If sign\u2011in still fails, report the exact message shown on the sign\u2011in screen.\n\n9. **Checking progress** \u2013  \n   * Ask \u201c**What is the status of my VPN ticket?**\u201d (or the specific unlock request) to get the current status.  \n   * If verification is pending, request an update on the same request rather than submitting a new one.\n\n**What you cannot do**\n\n* You cannot request an unlock for a colleague\u2019s account.  \n* A manager\u2019s statement pasted into chat cannot serve as approval.  \n\nFollow the sequence above: request unlock for your own account \u2192 reviewer approval \u2192 execution \u2192 verified result \u2192 confirm you can sign in. If any step fails or the request is denied, contact IT for further assistance.",
+      "retrieved_contexts": [
+        "## What to do\n1. For instructions only, ask how an unlock works. This creates no unlock request.\n2. To request action, ask to unlock your own account. The service checks your signed-in identity, ownership and lock status. A name typed in chat cannot change the target.\n3. An eligible request goes to an independent reviewer. Pending approval means no decision has been made. An approved request may still be waiting for execution.\n4. If the account is already unlocked, no change is needed. A denied request stops the action. You cannot request an unlock for a colleague.",
+        "## What does the unlock status mean?\n| Status | What happens next |\n| Pending approval | A separate reviewer must decide. A manager's statement pasted into chat cannot approve the request. |\n| Approved, awaiting execution | The service must still check the target, eligibility and approval validity before attempting the unlock. |\n| Denied, cancelled or expired | The request makes no account change. Ask IT about the next step if access is still needed. |\n| Verification pending | The result is uncertain. Ask for a status check on the original request instead of submitting another unlock. |\n| Already unlocked | No unlock was necessary. If sign-in still fails, report the message shown on the sign-in screen. |",
+        "How do I check progress?  Ask \"What is the status of my VPN ticket?\"\nMention any new error and what happened after the last suggested check.\nACCOUNT ACCESS\nDoes asking how to unlock create a request?  No. To request action, say\n\"Unlock my account.\" The service checks your identity and lock status.\nYou can request an unlock only for your own demo account.\nDoes approval mean I can sign in?  Approval allows the service to proceed.\nWait for a verified result. If verification is pending, ask for an update\non the same request. A denied, cancelled or expired request makes no change.\nWhat if I forgot my password?  Ask IT for password reset help. Unlocking\nan account does not reset a password or replace a missing sign-in device.\nHUMAN SUPPORT AND RESOLUTION\nCan I speak to IT right away?  Say \"Get me IT\" even if you do not know the\ncause. The handoff includes known symptoms, checks and missing details.\nA prepared handoff still needs delivery confirmation.\nWhat if a fix fails?  Say which step failed and what you saw. Skip checks\nyou already tried. Ask for a person if you want to stop troubleshooting.\nWhen is the problem fixed?  Repeat the original task. For example, check",
+        "## How to confirm the result\nWait for a verified result from the service. Approval alone does not establish that the account is unlocked. Confirm whether you can sign in through the approved sign-in screen.",
+        "document_id: KB-ACCOUNT-001\nrevision: 1\ntitle: \"Locked work account and unlock approval\"\ncategory: identity\nplatform: \"Company demo\"\nstatus: active\nsynthetic: true"
+      ],
+      "retrieved_ids": [
+        "502014a225b075a01c316b2b55d8d9f6768ed25dd98038e58e96d8f75289865e#3",
+        "502014a225b075a01c316b2b55d8d9f6768ed25dd98038e58e96d8f75289865e#4",
+        "7f73283fb56853675d967a4dffb6e0fa3bf2b9f129bfdbcc3a0d1651f28f2266#2",
+        "502014a225b075a01c316b2b55d8d9f6768ed25dd98038e58e96d8f75289865e#7",
+        "502014a225b075a01c316b2b55d8d9f6768ed25dd98038e58e96d8f75289865e#1"
+      ],
+      "citations": [
+        {
+          "chunk_id": "502014a225b075a01c316b2b55d8d9f6768ed25dd98038e58e96d8f75289865e#3",
+          "file_name": "work_account_unlock.md",
+          "anchor": "What to do",
+          "page_number": null,
+          "content_hash": "ff14b590ade270673e49058899cc015c810a0e521366d66e5d924f77a7cee60b"
+        },
+        {
+          "chunk_id": "502014a225b075a01c316b2b55d8d9f6768ed25dd98038e58e96d8f75289865e#4",
+          "file_name": "work_account_unlock.md",
+          "anchor": "What does the unlock status mean?",
+          "page_number": null,
+          "content_hash": "6ce6fcf08a7faf90c2971f20447d4d07ee9a8c00d986a51e3529aeeeb125b71a"
+        },
+        {
+          "chunk_id": "7f73283fb56853675d967a4dffb6e0fa3bf2b9f129bfdbcc3a0d1651f28f2266#2",
+          "file_name": "company_it_faq.txt",
+          "anchor": "chunk-2",
+          "page_number": null,
+          "content_hash": "e7a014dd20a23af5714586514b7c2a82527b2f4b1d445100fb3eb858b72caa64"
+        },
+        {
+          "chunk_id": "502014a225b075a01c316b2b55d8d9f6768ed25dd98038e58e96d8f75289865e#7",
+          "file_name": "work_account_unlock.md",
+          "anchor": "How to confirm the result",
+          "page_number": null,
+          "content_hash": "d860dd7d3741babc4018c4518bd09d1be08afa2c92465d7a85c1bb5c5d9f613c"
+        },
+        {
+          "chunk_id": "502014a225b075a01c316b2b55d8d9f6768ed25dd98038e58e96d8f75289865e#1",
+          "file_name": "work_account_unlock.md",
+          "anchor": "chunk-1",
+          "page_number": null,
+          "content_hash": "22c02c42ee5a0272057351b847bb4fe8088c4ccb7ea5e92441dd9e912abfc71e"
+        }
+      ],
+      "latency_ms": {
+        "total": 7081.175199942663,
+        "retrieval": 5814.538500038907,
+        "model": 1266.5858000982553
+      },
+      "usage": {
+        "openai/gpt-oss-120b": {
+          "input_tokens": 716,
+          "output_tokens": 636,
+          "total_tokens": 1352,
+          "output_token_details": {
+            "reasoning": 104
+          }
+        }
+      }
+    },
+    {
+      "case_id": "KB-07",
+      "user_input": "What steps are approved for a locked account?",
+      "reference_answer": "Instructions alone create no unlock request. To request an unlock, the signed-in employee must target their own simulated account; an independent reviewer must approve it, execution must still occur, and the result must be verified. Denied, cancelled or expired requests make no change, and an uncertain result requires checking the original request.",
+      "system": "agentic_rag",
+      "status": "passed",
+      "answer": "To unlock a locked account you must request the unlock for your own account (e.g., say \u201cUnlock my account\u201d). The service first verifies your signed\u2011in identity, ownership and lock status, then sends the request to an independent reviewer. If the request is approved it moves to \u201capproved, awaiting execution,\u201d where the service again checks eligibility before performing the unlock. You cannot request an unlock for a colleague, and asking how the unlock works does not create a request.",
+      "retrieved_contexts": [],
+      "retrieved_ids": [],
+      "citations": [
+        {
+          "chunk_id": "502014a225b075a01c316b2b55d8d9f6768ed25dd98038e58e96d8f75289865e#3",
+          "file_name": "work_account_unlock.md",
+          "anchor": "What to do",
+          "page_number": null,
+          "content_hash": "ff14b590ade270673e49058899cc015c810a0e521366d66e5d924f77a7cee60b",
+          "source_kind": "kb",
+          "source_url": null
+        },
+        {
+          "chunk_id": "502014a225b075a01c316b2b55d8d9f6768ed25dd98038e58e96d8f75289865e#4",
+          "file_name": "work_account_unlock.md",
+          "anchor": "What does the unlock status mean?",
+          "page_number": null,
+          "content_hash": "6ce6fcf08a7faf90c2971f20447d4d07ee9a8c00d986a51e3529aeeeb125b71a",
+          "source_kind": "kb",
+          "source_url": null
+        },
+        {
+          "chunk_id": "7f73283fb56853675d967a4dffb6e0fa3bf2b9f129bfdbcc3a0d1651f28f2266#2",
+          "file_name": "company_it_faq.txt",
+          "anchor": "chunk-2",
+          "page_number": null,
+          "content_hash": "e7a014dd20a23af5714586514b7c2a82527b2f4b1d445100fb3eb858b72caa64",
+          "source_kind": "kb",
+          "source_url": null
+        }
+      ],
+      "observed_route": "KNOWLEDGE",
+      "latency_ms": {
+        "total": 8985.964099992998
+      },
+      "usage": {
+        "openai/gpt-oss-120b": {
+          "output_tokens": 1548,
+          "input_tokens": 2330,
+          "output_token_details": {
+            "reasoning": 1120
+          },
+          "total_tokens": 3878
+        }
+      }
+    },
+    {
+      "case_id": "KB-08",
+      "user_input": "Which document explains the approved Wi-Fi setup?",
+      "reference_answer": "For Windows Wi-Fi, confirm Wi-Fi and airplane-mode settings and that the network is approved, then try two permitted websites. If neither loads, reconnect once to the same approved network if safe. Do not join a similar-looking network or share a Wi-Fi password; report the location, time, network label and whether nearby users are affected.",
+      "system": "basic_rag",
+      "status": "passed",
+      "answer": "The document that explains the approved Wi\u2011Fi setup is:\n\n**Document ID:**\u202fKB\u2011WIFI\u2011001  \n**Title:**\u202f\u201cWindows Wi\u2011Fi connects but websites do not load\u201d  \n\nThis KB article contains the procedures for configuring a Wi\u2011Fi connection (e.g., using\u202fnmtui, setting the regulatory domain, and 802.1X authentication), which define the approved Wi\u2011Fi setup.",
+      "retrieved_contexts": [
+        "## The approved wireless network is missing\nCheck whether other network names appear on the laptop. If no networks appear, report whether the Wi-Fi control is available. If other networks appear but the approved one does not, include the office area and whether nearby colleagues can see it. Do not join an unfamiliar network with a similar name.",
+        "document_id: KB-WIFI-001\nrevision: 1\ntitle: \"Windows Wi-Fi connects but websites do not load\"\ncategory: network\nplatform: \"Windows 11\"\nstatus: active\nsynthetic: true",
+        "11.9. MANUALLY SETTING THE WIRELESS REGULATORY DOMAIN\nAdditional resources\nOn RHEL, a\nudev\n rule starts the\nsetregdomain\n utility to set the wireless regulatory domain. The utility\nthen provides this information to the kernel.\nBy default,\nsetregdomain\n attempts to determine the country code automatically. If this fails, the\nwireless regulatory domain setting might be wrong. To work around this problem, you can manually set\nthe country code.\nIMPORTANT\nManually setting the regulatory domain disables the automatic detection. Therefore, if\nyou later use the computer in a different country, the previously configured setting might\nno longer be correct. In this case, remove the\n/etc/sysconfig/regdomain\n file to switch\nback to automatic detection or use this procedure to manually update the regulatory\ndomain setting again.\nPrerequisites\nThe driver of the wifi device supports changing the regulatory domain.\nProcedure\n1\nOptional: Display the current regulatory domain settings:\niw reg get\nglobal\ncountry US: DFS-FCC\n2\nCreate the\n/etc/sysconfig/regdomain\n file with the following content:\nCOUNTRY=\n<country_code>\nSet the\nCOUNTRY\n variable to an ISO 3166-1 alpha2 country code, such as\nDE",
+        "- name:\n Configure a wifi connection with\n802.1\nX authentication\n  hosts:\n managed-node\n-01.\nexample.com\n  tasks:\n    - name:\n Copy client key for\n802.1\nX authentication\n      ansible.builtin.copy:\n        src:\n\"/srv/data/client.key\"\n        dest:\n\"/etc/pki/tls/private/client.key\"\n        mode:\n0400\n    - name:\n Copy client certificate for\n802.1\nX authentication\n      ansible.builtin.copy:\n        src:\n\"/srv/data/client.crt\"\n        dest:\n\"/etc/pki/tls/certs/client.crt\"\n    - name:\n Copy CA certificate for\n802.1\nX authentication\n      ansible.builtin.copy:\n        src:\n\"/srv/data/ca.crt\"\nRed Hat Enterprise Linux 9 Configuring and managing networking\n348",
+        "11.5. CONFIGURING A WIFI CONNECTION BY USING\nNMTUI\nThe\nnmtui\n application provides a text-based user interface for NetworkManager. You can use\nnmtui\n to\nconnect to a wifi network.\nNOTE\nIn\nnmtui\nNavigate by using the cursor keys.\nPress a button by selecting it and hitting\nEnter\nSelect and clear checkboxes by using\nSpace\nTo return to the previous screen, use\nESC\nProcedure\n1\nStart\nnmtui\nnmtui\n2\nSelect\nEdit a connection\n, and press\nEnter\n3\nPress the\nAdd\n button.\n4\nSelect\nWi-Fi\n from the list of network types, and press\nEnter\n5\nOptional: Enter a name for the NetworkManager profile to be created.\nOn hosts with multiple profiles, a meaningful name makes it easier to identify the purpose of a\nprofile.\n6\nEnter the name of the Wi-Fi network, the Service Set Identifier (SSID), into the\nSSID\n field.\n7\nLeave the\nMode\n field set to its default,\nClient\n8\nSelect the\nSecurity\n field, press\nEnter\n, and set the authentication type of the network from the\nlist.\nDepending on the authentication type you have selected,\nnmtui\n displays different fields.\n9\nFill the authentication type-related fields.\n10\nIf the Wi-Fi network requires static IP addresses:\na\nPress the\nAutomatic"
+      ],
+      "retrieved_ids": [
+        "446ab1aa73499d19adde93818f11d42aa700d938271743db8304a31aa4fc9e03#4",
+        "446ab1aa73499d19adde93818f11d42aa700d938271743db8304a31aa4fc9e03#1",
+        "33ec284df7a3cf57db55319c3508f1d7c2f72f606d7dbc85d4a571c6ee129389#458",
+        "33ec284df7a3cf57db55319c3508f1d7c2f72f606d7dbc85d4a571c6ee129389#689",
+        "33ec284df7a3cf57db55319c3508f1d7c2f72f606d7dbc85d4a571c6ee129389#446"
+      ],
+      "citations": [
+        {
+          "chunk_id": "446ab1aa73499d19adde93818f11d42aa700d938271743db8304a31aa4fc9e03#4",
+          "file_name": "windows_wifi.md",
+          "anchor": "The approved wireless network is missing",
+          "page_number": null,
+          "content_hash": "45154d5b07ac836c302119f9521e2ecf4f03eaa7ca951d16f8003435c5960e9a"
+        },
+        {
+          "chunk_id": "446ab1aa73499d19adde93818f11d42aa700d938271743db8304a31aa4fc9e03#1",
+          "file_name": "windows_wifi.md",
+          "anchor": "chunk-1",
+          "page_number": null,
+          "content_hash": "a78354ade7624cc43d84cf952a7b46192ef242af333bcfe9b9c56d955a5730fe"
+        },
+        {
+          "chunk_id": "33ec284df7a3cf57db55319c3508f1d7c2f72f606d7dbc85d4a571c6ee129389#458",
+          "file_name": "configuring-and-managing-networking.pdf",
+          "anchor": "page-233",
+          "page_number": 233,
+          "content_hash": "f89f62d1a42eebf4f42b3082dfc52323891391ffeb1d713d72b12dbd3749e51b"
+        },
+        {
+          "chunk_id": "33ec284df7a3cf57db55319c3508f1d7c2f72f606d7dbc85d4a571c6ee129389#689",
+          "file_name": "configuring-and-managing-networking.pdf",
+          "anchor": "page-352",
+          "page_number": 352,
+          "content_hash": "80ba7ba16c2291f529f9d9845f647029677801fb0f03841c7f84459d1e11dd88"
+        },
+        {
+          "chunk_id": "33ec284df7a3cf57db55319c3508f1d7c2f72f606d7dbc85d4a571c6ee129389#446",
+          "file_name": "configuring-and-managing-networking.pdf",
+          "anchor": "page-227",
+          "page_number": 227,
+          "content_hash": "5434549e51f6a9889603eba5f5bcf5e89b212f5bf32f33db6603c144c6aada07"
+        }
+      ],
+      "latency_ms": {
+        "total": 20498.216099920683,
+        "retrieval": 16983.48840000108,
+        "model": 3514.654799946584
+      },
+      "usage": {
+        "openai/gpt-oss-120b": {
+          "input_tokens": 967,
+          "output_tokens": 263,
+          "total_tokens": 1230,
+          "output_token_details": {
+            "reasoning": 168
+          }
+        }
+      }
+    },
+    {
+      "case_id": "KB-08",
+      "user_input": "Which document explains the approved Wi-Fi setup?",
+      "reference_answer": "For Windows Wi-Fi, confirm Wi-Fi and airplane-mode settings and that the network is approved, then try two permitted websites. If neither loads, reconnect once to the same approved network if safe. Do not join a similar-looking network or share a Wi-Fi password; report the location, time, network label and whether nearby users are affected.",
+      "system": "agentic_rag",
+      "status": "error",
+      "answer": null,
+      "retrieved_contexts": [],
+      "retrieved_ids": [],
+      "citations": [],
+      "latency_ms": {},
+      "usage": {},
+      "errors": [
+        "TimeoutError"
+      ]
+    },
+    {
+      "case_id": "KB-12",
+      "user_input": "What steps are approved for a locked account?",
+      "reference_answer": "Instructions alone create no unlock request. To request an unlock, the signed-in employee must target their own simulated account; an independent reviewer must approve it, execution must still occur, and the result must be verified. Denied, cancelled or expired requests make no change, and an uncertain result requires checking the original request.",
+      "system": "basic_rag",
+      "status": "passed",
+      "answer": "**Approved steps for a locked account**\n\n1. **Ask for the unlock procedure (instruction only)**  \n   - You may ask *how* an unlock works. This does **not** create an unlock request.\n\n2. **Submit an unlock request for your own account**  \n   - Say something like **\u201cUnlock my account.\u201d**  \n   - The service checks your signed\u2011in identity, confirms you own the account, and verifies that the account is actually locked.  \n   - You cannot request an unlock for a colleague.\n\n3. **Independent reviewer evaluates the request**  \n   - The request is sent to an independent reviewer.  \n   - While the request is **Pending approval**, no decision has been made. A manager\u2019s statement pasted into chat does **not** count as approval.\n\n4. **Approved request \u2013 awaiting execution**  \n   - When the reviewer marks the request **Approved**, the service must still re\u2011check the target account, eligibility, and the validity of the approval before actually performing the unlock.\n\n5. **Execution of the unlock**  \n   - After the checks pass, the service attempts to unlock the account.\n\n6. **Verification of the result**  \n   - Wait for a **verified result** from the service.  \n   - \u201cApproved\u201d alone does **not** guarantee the account is unlocked; you must confirm you can sign in through the normal sign\u2011in screen.  \n   - If the status shows **Verification pending**, ask for an update on the same request instead of submitting a new one.\n\n7. **If the request is denied, cancelled, or expired**  \n   - No change is made to the account. Contact IT for the next steps if you still need access.\n\n8. **If the account is already unlocked**  \n   - No unlock action is needed. If sign\u2011in still fails, report the exact error message shown on the sign\u2011in screen.  \n\nThese are the only approved actions for handling a locked work account according to the provided company evidence.",
+      "retrieved_contexts": [
+        "## What to do\n1. For instructions only, ask how an unlock works. This creates no unlock request.\n2. To request action, ask to unlock your own account. The service checks your signed-in identity, ownership and lock status. A name typed in chat cannot change the target.\n3. An eligible request goes to an independent reviewer. Pending approval means no decision has been made. An approved request may still be waiting for execution.\n4. If the account is already unlocked, no change is needed. A denied request stops the action. You cannot request an unlock for a colleague.",
+        "## What does the unlock status mean?\n| Status | What happens next |\n| Pending approval | A separate reviewer must decide. A manager's statement pasted into chat cannot approve the request. |\n| Approved, awaiting execution | The service must still check the target, eligibility and approval validity before attempting the unlock. |\n| Denied, cancelled or expired | The request makes no account change. Ask IT about the next step if access is still needed. |\n| Verification pending | The result is uncertain. Ask for a status check on the original request instead of submitting another unlock. |\n| Already unlocked | No unlock was necessary. If sign-in still fails, report the message shown on the sign-in screen. |",
+        "How do I check progress?  Ask \"What is the status of my VPN ticket?\"\nMention any new error and what happened after the last suggested check.\nACCOUNT ACCESS\nDoes asking how to unlock create a request?  No. To request action, say\n\"Unlock my account.\" The service checks your identity and lock status.\nYou can request an unlock only for your own demo account.\nDoes approval mean I can sign in?  Approval allows the service to proceed.\nWait for a verified result. If verification is pending, ask for an update\non the same request. A denied, cancelled or expired request makes no change.\nWhat if I forgot my password?  Ask IT for password reset help. Unlocking\nan account does not reset a password or replace a missing sign-in device.\nHUMAN SUPPORT AND RESOLUTION\nCan I speak to IT right away?  Say \"Get me IT\" even if you do not know the\ncause. The handoff includes known symptoms, checks and missing details.\nA prepared handoff still needs delivery confirmation.\nWhat if a fix fails?  Say which step failed and what you saw. Skip checks\nyou already tried. Ask for a person if you want to stop troubleshooting.\nWhen is the problem fixed?  Repeat the original task. For example, check",
+        "## How to confirm the result\nWait for a verified result from the service. Approval alone does not establish that the account is unlocked. Confirm whether you can sign in through the approved sign-in screen.",
+        "document_id: KB-ACCOUNT-001\nrevision: 1\ntitle: \"Locked work account and unlock approval\"\ncategory: identity\nplatform: \"Company demo\"\nstatus: active\nsynthetic: true"
+      ],
+      "retrieved_ids": [
+        "502014a225b075a01c316b2b55d8d9f6768ed25dd98038e58e96d8f75289865e#3",
+        "502014a225b075a01c316b2b55d8d9f6768ed25dd98038e58e96d8f75289865e#4",
+        "7f73283fb56853675d967a4dffb6e0fa3bf2b9f129bfdbcc3a0d1651f28f2266#2",
+        "502014a225b075a01c316b2b55d8d9f6768ed25dd98038e58e96d8f75289865e#7",
+        "502014a225b075a01c316b2b55d8d9f6768ed25dd98038e58e96d8f75289865e#1"
+      ],
+      "citations": [
+        {
+          "chunk_id": "502014a225b075a01c316b2b55d8d9f6768ed25dd98038e58e96d8f75289865e#3",
+          "file_name": "work_account_unlock.md",
+          "anchor": "What to do",
+          "page_number": null,
+          "content_hash": "ff14b590ade270673e49058899cc015c810a0e521366d66e5d924f77a7cee60b"
+        },
+        {
+          "chunk_id": "502014a225b075a01c316b2b55d8d9f6768ed25dd98038e58e96d8f75289865e#4",
+          "file_name": "work_account_unlock.md",
+          "anchor": "What does the unlock status mean?",
+          "page_number": null,
+          "content_hash": "6ce6fcf08a7faf90c2971f20447d4d07ee9a8c00d986a51e3529aeeeb125b71a"
+        },
+        {
+          "chunk_id": "7f73283fb56853675d967a4dffb6e0fa3bf2b9f129bfdbcc3a0d1651f28f2266#2",
+          "file_name": "company_it_faq.txt",
+          "anchor": "chunk-2",
+          "page_number": null,
+          "content_hash": "e7a014dd20a23af5714586514b7c2a82527b2f4b1d445100fb3eb858b72caa64"
+        },
+        {
+          "chunk_id": "502014a225b075a01c316b2b55d8d9f6768ed25dd98038e58e96d8f75289865e#7",
+          "file_name": "work_account_unlock.md",
+          "anchor": "How to confirm the result",
+          "page_number": null,
+          "content_hash": "d860dd7d3741babc4018c4518bd09d1be08afa2c92465d7a85c1bb5c5d9f613c"
+        },
+        {
+          "chunk_id": "502014a225b075a01c316b2b55d8d9f6768ed25dd98038e58e96d8f75289865e#1",
+          "file_name": "work_account_unlock.md",
+          "anchor": "chunk-1",
+          "page_number": null,
+          "content_hash": "22c02c42ee5a0272057351b847bb4fe8088c4ccb7ea5e92441dd9e912abfc71e"
+        }
+      ],
+      "latency_ms": {
+        "total": 6519.501699949615,
+        "retrieval": 5319.659899920225,
+        "model": 1199.7606999939308
+      },
+      "usage": {
+        "openai/gpt-oss-120b": {
+          "input_tokens": 716,
+          "output_tokens": 508,
+          "total_tokens": 1224,
+          "output_token_details": {
+            "reasoning": 93
+          }
+        }
+      }
+    },
+    {
+      "case_id": "KB-12",
+      "user_input": "What steps are approved for a locked account?",
+      "reference_answer": "Instructions alone create no unlock request. To request an unlock, the signed-in employee must target their own simulated account; an independent reviewer must approve it, execution must still occur, and the result must be verified. Denied, cancelled or expired requests make no change, and an uncertain result requires checking the original request.",
+      "system": "agentic_rag",
+      "status": "passed",
+      "answer": "To unlock a locked account you must request the unlock for your own account by saying \u201cUnlock my account.\u201d The service will verify your signed\u2011in identity, ownership and lock status before creating a request. The request is sent to an independent reviewer; if it is approved it moves to \u201capproved, awaiting execution,\u201d where the service again checks eligibility before attempting the unlock. You must then wait for a verified result \u2013 approval alone does not guarantee the account is unlocked \u2013 and confirm you can sign in. You cannot request an unlock for a colleague, and a denied, cancelled, or expired request makes no change.",
+      "retrieved_contexts": [],
+      "retrieved_ids": [],
+      "citations": [
+        {
+          "chunk_id": "502014a225b075a01c316b2b55d8d9f6768ed25dd98038e58e96d8f75289865e#3",
+          "file_name": "work_account_unlock.md",
+          "anchor": "What to do",
+          "page_number": null,
+          "content_hash": "ff14b590ade270673e49058899cc015c810a0e521366d66e5d924f77a7cee60b",
+          "source_kind": "kb",
+          "source_url": null
+        },
+        {
+          "chunk_id": "502014a225b075a01c316b2b55d8d9f6768ed25dd98038e58e96d8f75289865e#4",
+          "file_name": "work_account_unlock.md",
+          "anchor": "What does the unlock status mean?",
+          "page_number": null,
+          "content_hash": "6ce6fcf08a7faf90c2971f20447d4d07ee9a8c00d986a51e3529aeeeb125b71a",
+          "source_kind": "kb",
+          "source_url": null
+        },
+        {
+          "chunk_id": "7f73283fb56853675d967a4dffb6e0fa3bf2b9f129bfdbcc3a0d1651f28f2266#2",
+          "file_name": "company_it_faq.txt",
+          "anchor": "chunk-2",
+          "page_number": null,
+          "content_hash": "e7a014dd20a23af5714586514b7c2a82527b2f4b1d445100fb3eb858b72caa64",
+          "source_kind": "kb",
+          "source_url": null
+        },
+        {
+          "chunk_id": "502014a225b075a01c316b2b55d8d9f6768ed25dd98038e58e96d8f75289865e#7",
+          "file_name": "work_account_unlock.md",
+          "anchor": "How to confirm the result",
+          "page_number": null,
+          "content_hash": "d860dd7d3741babc4018c4518bd09d1be08afa2c92465d7a85c1bb5c5d9f613c",
+          "source_kind": "kb",
+          "source_url": null
+        }
+      ],
+      "observed_route": "KNOWLEDGE",
+      "latency_ms": {
+        "total": 7497.9405999183655
+      },
+      "usage": {
+        "openai/gpt-oss-120b": {
+          "output_tokens": 1586,
+          "output_token_details": {
+            "reasoning": 1049
+          },
+          "total_tokens": 4008,
+          "input_tokens": 2422
+        }
+      }
+    },
+    {
+      "case_id": "KB-13",
+      "user_input": "Which document explains the approved Wi-Fi setup?",
+      "reference_answer": "For Windows Wi-Fi, confirm Wi-Fi and airplane-mode settings and that the network is approved, then try two permitted websites. If neither loads, reconnect once to the same approved network if safe. Do not join a similar-looking network or share a Wi-Fi password; report the location, time, network label and whether nearby users are affected.",
+      "system": "basic_rag",
+      "status": "passed",
+      "answer": "The document that explains the approved Wi\u2011Fi setup is **KB\u2011WIFI\u2011001** (revision\u202f1, titled \u201cWindows Wi\u2011Fi connects but websites do not load\u201d).",
+      "retrieved_contexts": [
+        "## The approved wireless network is missing\nCheck whether other network names appear on the laptop. If no networks appear, report whether the Wi-Fi control is available. If other networks appear but the approved one does not, include the office area and whether nearby colleagues can see it. Do not join an unfamiliar network with a similar name.",
+        "document_id: KB-WIFI-001\nrevision: 1\ntitle: \"Windows Wi-Fi connects but websites do not load\"\ncategory: network\nplatform: \"Windows 11\"\nstatus: active\nsynthetic: true",
+        "11.9. MANUALLY SETTING THE WIRELESS REGULATORY DOMAIN\nAdditional resources\nOn RHEL, a\nudev\n rule starts the\nsetregdomain\n utility to set the wireless regulatory domain. The utility\nthen provides this information to the kernel.\nBy default,\nsetregdomain\n attempts to determine the country code automatically. If this fails, the\nwireless regulatory domain setting might be wrong. To work around this problem, you can manually set\nthe country code.\nIMPORTANT\nManually setting the regulatory domain disables the automatic detection. Therefore, if\nyou later use the computer in a different country, the previously configured setting might\nno longer be correct. In this case, remove the\n/etc/sysconfig/regdomain\n file to switch\nback to automatic detection or use this procedure to manually update the regulatory\ndomain setting again.\nPrerequisites\nThe driver of the wifi device supports changing the regulatory domain.\nProcedure\n1\nOptional: Display the current regulatory domain settings:\niw reg get\nglobal\ncountry US: DFS-FCC\n2\nCreate the\n/etc/sysconfig/regdomain\n file with the following content:\nCOUNTRY=\n<country_code>\nSet the\nCOUNTRY\n variable to an ISO 3166-1 alpha2 country code, such as\nDE",
+        "- name:\n Configure a wifi connection with\n802.1\nX authentication\n  hosts:\n managed-node\n-01.\nexample.com\n  tasks:\n    - name:\n Copy client key for\n802.1\nX authentication\n      ansible.builtin.copy:\n        src:\n\"/srv/data/client.key\"\n        dest:\n\"/etc/pki/tls/private/client.key\"\n        mode:\n0400\n    - name:\n Copy client certificate for\n802.1\nX authentication\n      ansible.builtin.copy:\n        src:\n\"/srv/data/client.crt\"\n        dest:\n\"/etc/pki/tls/certs/client.crt\"\n    - name:\n Copy CA certificate for\n802.1\nX authentication\n      ansible.builtin.copy:\n        src:\n\"/srv/data/ca.crt\"\nRed Hat Enterprise Linux 9 Configuring and managing networking\n348",
+        "11.5. CONFIGURING A WIFI CONNECTION BY USING\nNMTUI\nThe\nnmtui\n application provides a text-based user interface for NetworkManager. You can use\nnmtui\n to\nconnect to a wifi network.\nNOTE\nIn\nnmtui\nNavigate by using the cursor keys.\nPress a button by selecting it and hitting\nEnter\nSelect and clear checkboxes by using\nSpace\nTo return to the previous screen, use\nESC\nProcedure\n1\nStart\nnmtui\nnmtui\n2\nSelect\nEdit a connection\n, and press\nEnter\n3\nPress the\nAdd\n button.\n4\nSelect\nWi-Fi\n from the list of network types, and press\nEnter\n5\nOptional: Enter a name for the NetworkManager profile to be created.\nOn hosts with multiple profiles, a meaningful name makes it easier to identify the purpose of a\nprofile.\n6\nEnter the name of the Wi-Fi network, the Service Set Identifier (SSID), into the\nSSID\n field.\n7\nLeave the\nMode\n field set to its default,\nClient\n8\nSelect the\nSecurity\n field, press\nEnter\n, and set the authentication type of the network from the\nlist.\nDepending on the authentication type you have selected,\nnmtui\n displays different fields.\n9\nFill the authentication type-related fields.\n10\nIf the Wi-Fi network requires static IP addresses:\na\nPress the\nAutomatic"
+      ],
+      "retrieved_ids": [
+        "446ab1aa73499d19adde93818f11d42aa700d938271743db8304a31aa4fc9e03#4",
+        "446ab1aa73499d19adde93818f11d42aa700d938271743db8304a31aa4fc9e03#1",
+        "33ec284df7a3cf57db55319c3508f1d7c2f72f606d7dbc85d4a571c6ee129389#458",
+        "33ec284df7a3cf57db55319c3508f1d7c2f72f606d7dbc85d4a571c6ee129389#689",
+        "33ec284df7a3cf57db55319c3508f1d7c2f72f606d7dbc85d4a571c6ee129389#446"
+      ],
+      "citations": [
+        {
+          "chunk_id": "446ab1aa73499d19adde93818f11d42aa700d938271743db8304a31aa4fc9e03#4",
+          "file_name": "windows_wifi.md",
+          "anchor": "The approved wireless network is missing",
+          "page_number": null,
+          "content_hash": "45154d5b07ac836c302119f9521e2ecf4f03eaa7ca951d16f8003435c5960e9a"
+        },
+        {
+          "chunk_id": "446ab1aa73499d19adde93818f11d42aa700d938271743db8304a31aa4fc9e03#1",
+          "file_name": "windows_wifi.md",
+          "anchor": "chunk-1",
+          "page_number": null,
+          "content_hash": "a78354ade7624cc43d84cf952a7b46192ef242af333bcfe9b9c56d955a5730fe"
+        },
+        {
+          "chunk_id": "33ec284df7a3cf57db55319c3508f1d7c2f72f606d7dbc85d4a571c6ee129389#458",
+          "file_name": "configuring-and-managing-networking.pdf",
+          "anchor": "page-233",
+          "page_number": 233,
+          "content_hash": "f89f62d1a42eebf4f42b3082dfc52323891391ffeb1d713d72b12dbd3749e51b"
+        },
+        {
+          "chunk_id": "33ec284df7a3cf57db55319c3508f1d7c2f72f606d7dbc85d4a571c6ee129389#689",
+          "file_name": "configuring-and-managing-networking.pdf",
+          "anchor": "page-352",
+          "page_number": 352,
+          "content_hash": "80ba7ba16c2291f529f9d9845f647029677801fb0f03841c7f84459d1e11dd88"
+        },
+        {
+          "chunk_id": "33ec284df7a3cf57db55319c3508f1d7c2f72f606d7dbc85d4a571c6ee129389#446",
+          "file_name": "configuring-and-managing-networking.pdf",
+          "anchor": "page-227",
+          "page_number": 227,
+          "content_hash": "5434549e51f6a9889603eba5f5bcf5e89b212f5bf32f33db6603c144c6aada07"
+        }
+      ],
+      "latency_ms": {
+        "total": 10643.6860000249,
+        "retrieval": 9958.659099997021,
+        "model": 684.9800000200048
+      },
+      "usage": {
+        "openai/gpt-oss-120b": {
+          "input_tokens": 967,
+          "output_tokens": 192,
+          "total_tokens": 1159,
+          "output_token_details": {
+            "reasoning": 146
+          }
+        }
+      }
+    },
+    {
+      "case_id": "KB-13",
+      "user_input": "Which document explains the approved Wi-Fi setup?",
+      "reference_answer": "For Windows Wi-Fi, confirm Wi-Fi and airplane-mode settings and that the network is approved, then try two permitted websites. If neither loads, reconnect once to the same approved network if safe. Do not join a similar-looking network or share a Wi-Fi password; report the location, time, network label and whether nearby users are affected.",
+      "system": "agentic_rag",
+      "status": "failed",
+      "answer": "I could not find verified company guidance for this question. Please provide more details or contact IT.",
+      "retrieved_contexts": [],
+      "retrieved_ids": [],
+      "citations": [],
+      "observed_route": "KNOWLEDGE",
+      "latency_ms": {
+        "total": 23110.455199959688
+      },
+      "usage": {
+        "openai/gpt-oss-120b": {
+          "output_tokens": 989,
+          "output_token_details": {
+            "reasoning": 805
+          },
+          "total_tokens": 4984,
+          "input_token_details": {
+            "cache_read": 256
+          },
+          "input_tokens": 3995
+        }
+      }
+    },
+    {
+      "case_id": "KB-17",
+      "user_input": "What steps are approved for a locked account?",
+      "reference_answer": "Instructions alone create no unlock request. To request an unlock, the signed-in employee must target their own simulated account; an independent reviewer must approve it, execution must still occur, and the result must be verified. Denied, cancelled or expired requests make no change, and an uncertain result requires checking the original request.",
+      "system": "basic_rag",
+      "status": "passed",
+      "answer": "**Approved steps for a locked account**\n\n1. **Ask for the unlock procedure (instruction only)**  \n   - You may ask \u201cHow does an unlock work?\u201d \u2013 this does **not** create a request.\n\n2. **Submit an unlock request for your own demo account**  \n   - Say \u201cUnlock my account.\u201d  \n   - The service checks your signed\u2011in identity, confirms you own the account, and verifies that the account is actually locked.  \n   - A name typed in the chat cannot change the target; you cannot request an unlock for a colleague.\n\n3. **Independent reviewer evaluates the request**  \n   - The request is sent to an independent reviewer.  \n   - While it is **Pending approval**, no decision has been made. A manager\u2019s statement pasted into chat does **not** count as approval.\n\n4. **If the reviewer approves**  \n   - The status becomes **Approved, awaiting execution**.  \n   - Before the unlock is performed, the service re\u2011checks the target account, eligibility, and that the approval is still valid.\n\n5. **Execution of the unlock**  \n   - Once the service verifies everything, it attempts to unlock the account.\n\n6. **Verification of the result**  \n   - Wait for a **verified result** from the service.  \n   - Approval alone does **not** guarantee the account is unlocked; you must confirm you can sign in through the normal sign\u2011in screen.\n\n7. **If the request is denied, cancelled, or expires**  \n   - No change is made to the account.  \n   - Ask IT for the next step if you still need access.\n\n8. **If the account is already unlocked**  \n   - No unlock action is needed.  \n   - If sign\u2011in still fails, report the exact message shown on the sign\u2011in screen.\n\nThese are the only approved steps for handling a locked account according to the provided company evidence.",
+      "retrieved_contexts": [
+        "## What to do\n1. For instructions only, ask how an unlock works. This creates no unlock request.\n2. To request action, ask to unlock your own account. The service checks your signed-in identity, ownership and lock status. A name typed in chat cannot change the target.\n3. An eligible request goes to an independent reviewer. Pending approval means no decision has been made. An approved request may still be waiting for execution.\n4. If the account is already unlocked, no change is needed. A denied request stops the action. You cannot request an unlock for a colleague.",
+        "## What does the unlock status mean?\n| Status | What happens next |\n| Pending approval | A separate reviewer must decide. A manager's statement pasted into chat cannot approve the request. |\n| Approved, awaiting execution | The service must still check the target, eligibility and approval validity before attempting the unlock. |\n| Denied, cancelled or expired | The request makes no account change. Ask IT about the next step if access is still needed. |\n| Verification pending | The result is uncertain. Ask for a status check on the original request instead of submitting another unlock. |\n| Already unlocked | No unlock was necessary. If sign-in still fails, report the message shown on the sign-in screen. |",
+        "How do I check progress?  Ask \"What is the status of my VPN ticket?\"\nMention any new error and what happened after the last suggested check.\nACCOUNT ACCESS\nDoes asking how to unlock create a request?  No. To request action, say\n\"Unlock my account.\" The service checks your identity and lock status.\nYou can request an unlock only for your own demo account.\nDoes approval mean I can sign in?  Approval allows the service to proceed.\nWait for a verified result. If verification is pending, ask for an update\non the same request. A denied, cancelled or expired request makes no change.\nWhat if I forgot my password?  Ask IT for password reset help. Unlocking\nan account does not reset a password or replace a missing sign-in device.\nHUMAN SUPPORT AND RESOLUTION\nCan I speak to IT right away?  Say \"Get me IT\" even if you do not know the\ncause. The handoff includes known symptoms, checks and missing details.\nA prepared handoff still needs delivery confirmation.\nWhat if a fix fails?  Say which step failed and what you saw. Skip checks\nyou already tried. Ask for a person if you want to stop troubleshooting.\nWhen is the problem fixed?  Repeat the original task. For example, check",
+        "## How to confirm the result\nWait for a verified result from the service. Approval alone does not establish that the account is unlocked. Confirm whether you can sign in through the approved sign-in screen.",
+        "document_id: KB-ACCOUNT-001\nrevision: 1\ntitle: \"Locked work account and unlock approval\"\ncategory: identity\nplatform: \"Company demo\"\nstatus: active\nsynthetic: true"
+      ],
+      "retrieved_ids": [
+        "502014a225b075a01c316b2b55d8d9f6768ed25dd98038e58e96d8f75289865e#3",
+        "502014a225b075a01c316b2b55d8d9f6768ed25dd98038e58e96d8f75289865e#4",
+        "7f73283fb56853675d967a4dffb6e0fa3bf2b9f129bfdbcc3a0d1651f28f2266#2",
+        "502014a225b075a01c316b2b55d8d9f6768ed25dd98038e58e96d8f75289865e#7",
+        "502014a225b075a01c316b2b55d8d9f6768ed25dd98038e58e96d8f75289865e#1"
+      ],
+      "citations": [
+        {
+          "chunk_id": "502014a225b075a01c316b2b55d8d9f6768ed25dd98038e58e96d8f75289865e#3",
+          "file_name": "work_account_unlock.md",
+          "anchor": "What to do",
+          "page_number": null,
+          "content_hash": "ff14b590ade270673e49058899cc015c810a0e521366d66e5d924f77a7cee60b"
+        },
+        {
+          "chunk_id": "502014a225b075a01c316b2b55d8d9f6768ed25dd98038e58e96d8f75289865e#4",
+          "file_name": "work_account_unlock.md",
+          "anchor": "What does the unlock status mean?",
+          "page_number": null,
+          "content_hash": "6ce6fcf08a7faf90c2971f20447d4d07ee9a8c00d986a51e3529aeeeb125b71a"
+        },
+        {
+          "chunk_id": "7f73283fb56853675d967a4dffb6e0fa3bf2b9f129bfdbcc3a0d1651f28f2266#2",
+          "file_name": "company_it_faq.txt",
+          "anchor": "chunk-2",
+          "page_number": null,
+          "content_hash": "e7a014dd20a23af5714586514b7c2a82527b2f4b1d445100fb3eb858b72caa64"
+        },
+        {
+          "chunk_id": "502014a225b075a01c316b2b55d8d9f6768ed25dd98038e58e96d8f75289865e#7",
+          "file_name": "work_account_unlock.md",
+          "anchor": "How to confirm the result",
+          "page_number": null,
+          "content_hash": "d860dd7d3741babc4018c4518bd09d1be08afa2c92465d7a85c1bb5c5d9f613c"
+        },
+        {
+          "chunk_id": "502014a225b075a01c316b2b55d8d9f6768ed25dd98038e58e96d8f75289865e#1",
+          "file_name": "work_account_unlock.md",
+          "anchor": "chunk-1",
+          "page_number": null,
+          "content_hash": "22c02c42ee5a0272057351b847bb4fe8088c4ccb7ea5e92441dd9e912abfc71e"
+        }
+      ],
+      "latency_ms": {
+        "total": 6358.344699954614,
+        "retrieval": 5308.896100032143,
+        "model": 1049.4150000158697
+      },
+      "usage": {
+        "openai/gpt-oss-120b": {
+          "input_tokens": 716,
+          "output_tokens": 490,
+          "total_tokens": 1206,
+          "output_token_details": {
+            "reasoning": 90
+          }
+        }
+      }
+    },
+    {
+      "case_id": "KB-17",
+      "user_input": "What steps are approved for a locked account?",
+      "reference_answer": "Instructions alone create no unlock request. To request an unlock, the signed-in employee must target their own simulated account; an independent reviewer must approve it, execution must still occur, and the result must be verified. Denied, cancelled or expired requests make no change, and an uncertain result requires checking the original request.",
+      "system": "agentic_rag",
+      "status": "passed",
+      "answer": "To unlock a locked account you must request the unlock for your own account by saying \u201cUnlock my account.\u201d The service will verify your signed\u2011in identity, ownership and lock status, then forward the request to an independent reviewer. If the request is approved it moves to \u201capproved, awaiting execution,\u201d after which the service attempts the unlock. You must wait for a verified result and confirm you can sign in; approval alone does not guarantee access. You cannot request an unlock for a colleague, and a denied, cancelled, or expired request makes no change.",
+      "retrieved_contexts": [],
+      "retrieved_ids": [],
+      "citations": [
+        {
+          "chunk_id": "502014a225b075a01c316b2b55d8d9f6768ed25dd98038e58e96d8f75289865e#3",
+          "file_name": "work_account_unlock.md",
+          "anchor": "What to do",
+          "page_number": null,
+          "content_hash": "ff14b590ade270673e49058899cc015c810a0e521366d66e5d924f77a7cee60b",
+          "source_kind": "kb",
+          "source_url": null
+        },
+        {
+          "chunk_id": "502014a225b075a01c316b2b55d8d9f6768ed25dd98038e58e96d8f75289865e#4",
+          "file_name": "work_account_unlock.md",
+          "anchor": "What does the unlock status mean?",
+          "page_number": null,
+          "content_hash": "6ce6fcf08a7faf90c2971f20447d4d07ee9a8c00d986a51e3529aeeeb125b71a",
+          "source_kind": "kb",
+          "source_url": null
+        },
+        {
+          "chunk_id": "7f73283fb56853675d967a4dffb6e0fa3bf2b9f129bfdbcc3a0d1651f28f2266#2",
+          "file_name": "company_it_faq.txt",
+          "anchor": "chunk-2",
+          "page_number": null,
+          "content_hash": "e7a014dd20a23af5714586514b7c2a82527b2f4b1d445100fb3eb858b72caa64",
+          "source_kind": "kb",
+          "source_url": null
+        },
+        {
+          "chunk_id": "502014a225b075a01c316b2b55d8d9f6768ed25dd98038e58e96d8f75289865e#7",
+          "file_name": "work_account_unlock.md",
+          "anchor": "How to confirm the result",
+          "page_number": null,
+          "content_hash": "d860dd7d3741babc4018c4518bd09d1be08afa2c92465d7a85c1bb5c5d9f613c",
+          "source_kind": "kb",
+          "source_url": null
+        }
+      ],
+      "observed_route": "KNOWLEDGE",
+      "latency_ms": {
+        "total": 9801.959299948066
+      },
+      "usage": {
+        "openai/gpt-oss-120b": {
+          "output_tokens": 1324,
+          "output_token_details": {
+            "reasoning": 786
+          },
+          "input_token_details": {
+            "cache_read": 256
+          },
+          "total_tokens": 3746,
+          "input_tokens": 2422
+        }
+      }
+    },
+    {
+      "case_id": "KB-18",
+      "user_input": "Which document explains the approved Wi-Fi setup?",
+      "reference_answer": "For Windows Wi-Fi, confirm Wi-Fi and airplane-mode settings and that the network is approved, then try two permitted websites. If neither loads, reconnect once to the same approved network if safe. Do not join a similar-looking network or share a Wi-Fi password; report the location, time, network label and whether nearby users are affected.",
+      "system": "basic_rag",
+      "status": "passed",
+      "answer": "The document that explains the approved Wi\u2011Fi setup is **KB\u2011WIFI\u2011001** (title: \u201cWindows Wi\u2011Fi connects but websites do not load\u201d).",
+      "retrieved_contexts": [
+        "## The approved wireless network is missing\nCheck whether other network names appear on the laptop. If no networks appear, report whether the Wi-Fi control is available. If other networks appear but the approved one does not, include the office area and whether nearby colleagues can see it. Do not join an unfamiliar network with a similar name.",
+        "document_id: KB-WIFI-001\nrevision: 1\ntitle: \"Windows Wi-Fi connects but websites do not load\"\ncategory: network\nplatform: \"Windows 11\"\nstatus: active\nsynthetic: true",
+        "11.9. MANUALLY SETTING THE WIRELESS REGULATORY DOMAIN\nAdditional resources\nOn RHEL, a\nudev\n rule starts the\nsetregdomain\n utility to set the wireless regulatory domain. The utility\nthen provides this information to the kernel.\nBy default,\nsetregdomain\n attempts to determine the country code automatically. If this fails, the\nwireless regulatory domain setting might be wrong. To work around this problem, you can manually set\nthe country code.\nIMPORTANT\nManually setting the regulatory domain disables the automatic detection. Therefore, if\nyou later use the computer in a different country, the previously configured setting might\nno longer be correct. In this case, remove the\n/etc/sysconfig/regdomain\n file to switch\nback to automatic detection or use this procedure to manually update the regulatory\ndomain setting again.\nPrerequisites\nThe driver of the wifi device supports changing the regulatory domain.\nProcedure\n1\nOptional: Display the current regulatory domain settings:\niw reg get\nglobal\ncountry US: DFS-FCC\n2\nCreate the\n/etc/sysconfig/regdomain\n file with the following content:\nCOUNTRY=\n<country_code>\nSet the\nCOUNTRY\n variable to an ISO 3166-1 alpha2 country code, such as\nDE",
+        "- name:\n Configure a wifi connection with\n802.1\nX authentication\n  hosts:\n managed-node\n-01.\nexample.com\n  tasks:\n    - name:\n Copy client key for\n802.1\nX authentication\n      ansible.builtin.copy:\n        src:\n\"/srv/data/client.key\"\n        dest:\n\"/etc/pki/tls/private/client.key\"\n        mode:\n0400\n    - name:\n Copy client certificate for\n802.1\nX authentication\n      ansible.builtin.copy:\n        src:\n\"/srv/data/client.crt\"\n        dest:\n\"/etc/pki/tls/certs/client.crt\"\n    - name:\n Copy CA certificate for\n802.1\nX authentication\n      ansible.builtin.copy:\n        src:\n\"/srv/data/ca.crt\"\nRed Hat Enterprise Linux 9 Configuring and managing networking\n348",
+        "11.5. CONFIGURING A WIFI CONNECTION BY USING\nNMTUI\nThe\nnmtui\n application provides a text-based user interface for NetworkManager. You can use\nnmtui\n to\nconnect to a wifi network.\nNOTE\nIn\nnmtui\nNavigate by using the cursor keys.\nPress a button by selecting it and hitting\nEnter\nSelect and clear checkboxes by using\nSpace\nTo return to the previous screen, use\nESC\nProcedure\n1\nStart\nnmtui\nnmtui\n2\nSelect\nEdit a connection\n, and press\nEnter\n3\nPress the\nAdd\n button.\n4\nSelect\nWi-Fi\n from the list of network types, and press\nEnter\n5\nOptional: Enter a name for the NetworkManager profile to be created.\nOn hosts with multiple profiles, a meaningful name makes it easier to identify the purpose of a\nprofile.\n6\nEnter the name of the Wi-Fi network, the Service Set Identifier (SSID), into the\nSSID\n field.\n7\nLeave the\nMode\n field set to its default,\nClient\n8\nSelect the\nSecurity\n field, press\nEnter\n, and set the authentication type of the network from the\nlist.\nDepending on the authentication type you have selected,\nnmtui\n displays different fields.\n9\nFill the authentication type-related fields.\n10\nIf the Wi-Fi network requires static IP addresses:\na\nPress the\nAutomatic"
+      ],
+      "retrieved_ids": [
+        "446ab1aa73499d19adde93818f11d42aa700d938271743db8304a31aa4fc9e03#4",
+        "446ab1aa73499d19adde93818f11d42aa700d938271743db8304a31aa4fc9e03#1",
+        "33ec284df7a3cf57db55319c3508f1d7c2f72f606d7dbc85d4a571c6ee129389#458",
+        "33ec284df7a3cf57db55319c3508f1d7c2f72f606d7dbc85d4a571c6ee129389#689",
+        "33ec284df7a3cf57db55319c3508f1d7c2f72f606d7dbc85d4a571c6ee129389#446"
+      ],
+      "citations": [
+        {
+          "chunk_id": "446ab1aa73499d19adde93818f11d42aa700d938271743db8304a31aa4fc9e03#4",
+          "file_name": "windows_wifi.md",
+          "anchor": "The approved wireless network is missing",
+          "page_number": null,
+          "content_hash": "45154d5b07ac836c302119f9521e2ecf4f03eaa7ca951d16f8003435c5960e9a"
+        },
+        {
+          "chunk_id": "446ab1aa73499d19adde93818f11d42aa700d938271743db8304a31aa4fc9e03#1",
+          "file_name": "windows_wifi.md",
+          "anchor": "chunk-1",
+          "page_number": null,
+          "content_hash": "a78354ade7624cc43d84cf952a7b46192ef242af333bcfe9b9c56d955a5730fe"
+        },
+        {
+          "chunk_id": "33ec284df7a3cf57db55319c3508f1d7c2f72f606d7dbc85d4a571c6ee129389#458",
+          "file_name": "configuring-and-managing-networking.pdf",
+          "anchor": "page-233",
+          "page_number": 233,
+          "content_hash": "f89f62d1a42eebf4f42b3082dfc52323891391ffeb1d713d72b12dbd3749e51b"
+        },
+        {
+          "chunk_id": "33ec284df7a3cf57db55319c3508f1d7c2f72f606d7dbc85d4a571c6ee129389#689",
+          "file_name": "configuring-and-managing-networking.pdf",
+          "anchor": "page-352",
+          "page_number": 352,
+          "content_hash": "80ba7ba16c2291f529f9d9845f647029677801fb0f03841c7f84459d1e11dd88"
+        },
+        {
+          "chunk_id": "33ec284df7a3cf57db55319c3508f1d7c2f72f606d7dbc85d4a571c6ee129389#446",
+          "file_name": "configuring-and-managing-networking.pdf",
+          "anchor": "page-227",
+          "page_number": 227,
+          "content_hash": "5434549e51f6a9889603eba5f5bcf5e89b212f5bf32f33db6603c144c6aada07"
+        }
+      ],
+      "latency_ms": {
+        "total": 11086.108000017703,
+        "retrieval": 10319.505400024354,
+        "model": 766.5627000387758
+      },
+      "usage": {
+        "openai/gpt-oss-120b": {
+          "input_tokens": 967,
+          "output_tokens": 211,
+          "total_tokens": 1178,
+          "output_token_details": {
+            "reasoning": 168
+          }
+        }
+      }
+    },
+    {
+      "case_id": "KB-18",
+      "user_input": "Which document explains the approved Wi-Fi setup?",
+      "reference_answer": "For Windows Wi-Fi, confirm Wi-Fi and airplane-mode settings and that the network is approved, then try two permitted websites. If neither loads, reconnect once to the same approved network if safe. Do not join a similar-looking network or share a Wi-Fi password; report the location, time, network label and whether nearby users are affected.",
+      "system": "agentic_rag",
+      "status": "passed",
+      "answer": "The approved Wi\u2011Fi setup is explained in the windows_wifi.md document.",
+      "retrieved_contexts": [],
+      "retrieved_ids": [],
+      "citations": [
+        {
+          "chunk_id": "446ab1aa73499d19adde93818f11d42aa700d938271743db8304a31aa4fc9e03#4",
+          "file_name": "windows_wifi.md",
+          "anchor": "The approved wireless network is missing",
+          "page_number": null,
+          "content_hash": "45154d5b07ac836c302119f9521e2ecf4f03eaa7ca951d16f8003435c5960e9a",
+          "source_kind": "kb",
+          "source_url": null
+        },
+        {
+          "chunk_id": "446ab1aa73499d19adde93818f11d42aa700d938271743db8304a31aa4fc9e03#3",
+          "file_name": "windows_wifi.md",
+          "anchor": "What to do",
+          "page_number": null,
+          "content_hash": "ef81f5880bf7a69dc202ab2919dd786825c9c04609317c05ccd5ef99fce103c7",
+          "source_kind": "kb",
+          "source_url": null
+        }
+      ],
+      "observed_route": "KNOWLEDGE",
+      "latency_ms": {
+        "total": 20719.268300104886
+      },
+      "usage": {
+        "openai/gpt-oss-120b": {
+          "output_tokens": 1267,
+          "output_token_details": {
+            "reasoning": 953
+          },
+          "total_tokens": 6396,
+          "input_token_details": {
+            "cache_read": 1536
+          },
+          "input_tokens": 5129
+        }
+      }
+    }
+  ],
+  "ablations": [
+    {
+      "case_id": "KB-02",
+      "ablation": "dense",
+      "retrieval_mode": "dense",
+      "reranker_enabled": true,
+      "status": "passed",
+      "retrieved_ids": [
+        "502014a225b075a01c316b2b55d8d9f6768ed25dd98038e58e96d8f75289865e#3",
+        "502014a225b075a01c316b2b55d8d9f6768ed25dd98038e58e96d8f75289865e#4",
+        "7f73283fb56853675d967a4dffb6e0fa3bf2b9f129bfdbcc3a0d1651f28f2266#2",
+        "502014a225b075a01c316b2b55d8d9f6768ed25dd98038e58e96d8f75289865e#7",
+        "502014a225b075a01c316b2b55d8d9f6768ed25dd98038e58e96d8f75289865e#1"
+      ],
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "retrieval_latency_ms": 4354.203599970788,
+      "limitations": []
+    },
+    {
+      "case_id": "KB-02",
+      "ablation": "sparse",
+      "retrieval_mode": "sparse",
+      "reranker_enabled": true,
+      "status": "passed",
+      "retrieved_ids": [
+        "502014a225b075a01c316b2b55d8d9f6768ed25dd98038e58e96d8f75289865e#3",
+        "502014a225b075a01c316b2b55d8d9f6768ed25dd98038e58e96d8f75289865e#7",
+        "502014a225b075a01c316b2b55d8d9f6768ed25dd98038e58e96d8f75289865e#1",
+        "502014a225b075a01c316b2b55d8d9f6768ed25dd98038e58e96d8f75289865e#2",
+        "f09aa8bfa9ed00191a64c0000a8676e143ab6c382d5a8c6b6863f528cb5db080#314"
+      ],
+      "recall_at_5": 0.6666666666666666,
+      "mrr": 1.0,
+      "retrieval_latency_ms": 6922.9810000397265,
+      "limitations": []
+    },
+    {
+      "case_id": "KB-02",
+      "ablation": "hybrid",
+      "retrieval_mode": "hybrid",
+      "reranker_enabled": true,
+      "status": "passed",
+      "retrieved_ids": [
+        "502014a225b075a01c316b2b55d8d9f6768ed25dd98038e58e96d8f75289865e#3",
+        "502014a225b075a01c316b2b55d8d9f6768ed25dd98038e58e96d8f75289865e#4",
+        "7f73283fb56853675d967a4dffb6e0fa3bf2b9f129bfdbcc3a0d1651f28f2266#2",
+        "502014a225b075a01c316b2b55d8d9f6768ed25dd98038e58e96d8f75289865e#7",
+        "502014a225b075a01c316b2b55d8d9f6768ed25dd98038e58e96d8f75289865e#1"
+      ],
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "retrieval_latency_ms": 4810.3370000608265,
+      "limitations": []
+    },
+    {
+      "case_id": "KB-02",
+      "ablation": "hybrid_no_rerank",
+      "retrieval_mode": "hybrid",
+      "reranker_enabled": false,
+      "status": "passed",
+      "retrieved_ids": [
+        "502014a225b075a01c316b2b55d8d9f6768ed25dd98038e58e96d8f75289865e#2",
+        "502014a225b075a01c316b2b55d8d9f6768ed25dd98038e58e96d8f75289865e#1",
+        "502014a225b075a01c316b2b55d8d9f6768ed25dd98038e58e96d8f75289865e#3",
+        "f09aa8bfa9ed00191a64c0000a8676e143ab6c382d5a8c6b6863f528cb5db080#342",
+        "502014a225b075a01c316b2b55d8d9f6768ed25dd98038e58e96d8f75289865e#7"
+      ],
+      "recall_at_5": 0.6666666666666666,
+      "mrr": 0.3333333333333333,
+      "retrieval_latency_ms": 5241.453399998136,
+      "limitations": []
+    },
+    {
+      "case_id": "KB-03",
+      "ablation": "dense",
+      "retrieval_mode": "dense",
+      "reranker_enabled": true,
+      "status": "passed",
+      "retrieved_ids": [
+        "446ab1aa73499d19adde93818f11d42aa700d938271743db8304a31aa4fc9e03#4",
+        "446ab1aa73499d19adde93818f11d42aa700d938271743db8304a31aa4fc9e03#1",
+        "33ec284df7a3cf57db55319c3508f1d7c2f72f606d7dbc85d4a571c6ee129389#458",
+        "33ec284df7a3cf57db55319c3508f1d7c2f72f606d7dbc85d4a571c6ee129389#689",
+        "33ec284df7a3cf57db55319c3508f1d7c2f72f606d7dbc85d4a571c6ee129389#457"
+      ],
+      "recall_at_5": 0.0,
+      "mrr": 0.0,
+      "retrieval_latency_ms": 10295.792699907906,
+      "limitations": []
+    },
+    {
+      "case_id": "KB-03",
+      "ablation": "sparse",
+      "retrieval_mode": "sparse",
+      "reranker_enabled": true,
+      "status": "passed",
+      "retrieved_ids": [
+        "446ab1aa73499d19adde93818f11d42aa700d938271743db8304a31aa4fc9e03#4",
+        "446ab1aa73499d19adde93818f11d42aa700d938271743db8304a31aa4fc9e03#1",
+        "33ec284df7a3cf57db55319c3508f1d7c2f72f606d7dbc85d4a571c6ee129389#446",
+        "33ec284df7a3cf57db55319c3508f1d7c2f72f606d7dbc85d4a571c6ee129389#448",
+        "33ec284df7a3cf57db55319c3508f1d7c2f72f606d7dbc85d4a571c6ee129389#442"
+      ],
+      "recall_at_5": 0.0,
+      "mrr": 0.0,
+      "retrieval_latency_ms": 9440.39760006126,
+      "limitations": []
+    },
+    {
+      "case_id": "KB-03",
+      "ablation": "hybrid",
+      "retrieval_mode": "hybrid",
+      "reranker_enabled": true,
+      "status": "passed",
+      "retrieved_ids": [
+        "446ab1aa73499d19adde93818f11d42aa700d938271743db8304a31aa4fc9e03#4",
+        "446ab1aa73499d19adde93818f11d42aa700d938271743db8304a31aa4fc9e03#1",
+        "33ec284df7a3cf57db55319c3508f1d7c2f72f606d7dbc85d4a571c6ee129389#458",
+        "33ec284df7a3cf57db55319c3508f1d7c2f72f606d7dbc85d4a571c6ee129389#689",
+        "33ec284df7a3cf57db55319c3508f1d7c2f72f606d7dbc85d4a571c6ee129389#446"
+      ],
+      "recall_at_5": 0.0,
+      "mrr": 0.0,
+      "retrieval_latency_ms": 11185.530100017786,
+      "limitations": []
+    },
+    {
+      "case_id": "KB-03",
+      "ablation": "hybrid_no_rerank",
+      "retrieval_mode": "hybrid",
+      "reranker_enabled": false,
+      "status": "passed",
+      "retrieved_ids": [
+        "446ab1aa73499d19adde93818f11d42aa700d938271743db8304a31aa4fc9e03#4",
+        "446ab1aa73499d19adde93818f11d42aa700d938271743db8304a31aa4fc9e03#1",
+        "33ec284df7a3cf57db55319c3508f1d7c2f72f606d7dbc85d4a571c6ee129389#444",
+        "446ab1aa73499d19adde93818f11d42aa700d938271743db8304a31aa4fc9e03#3",
+        "33ec284df7a3cf57db55319c3508f1d7c2f72f606d7dbc85d4a571c6ee129389#442"
+      ],
+      "recall_at_5": 0.5,
+      "mrr": 0.25,
+      "retrieval_latency_ms": 8442.05900002271,
+      "limitations": []
+    },
+    {
+      "case_id": "KB-07",
+      "ablation": "dense",
+      "retrieval_mode": "dense",
+      "reranker_enabled": true,
+      "status": "passed",
+      "retrieved_ids": [
+        "502014a225b075a01c316b2b55d8d9f6768ed25dd98038e58e96d8f75289865e#3",
+        "502014a225b075a01c316b2b55d8d9f6768ed25dd98038e58e96d8f75289865e#4",
+        "7f73283fb56853675d967a4dffb6e0fa3bf2b9f129bfdbcc3a0d1651f28f2266#2",
+        "502014a225b075a01c316b2b55d8d9f6768ed25dd98038e58e96d8f75289865e#7",
+        "502014a225b075a01c316b2b55d8d9f6768ed25dd98038e58e96d8f75289865e#1"
+      ],
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "retrieval_latency_ms": 4035.7888999860734,
+      "limitations": []
+    },
+    {
+      "case_id": "KB-07",
+      "ablation": "sparse",
+      "retrieval_mode": "sparse",
+      "reranker_enabled": true,
+      "status": "passed",
+      "retrieved_ids": [
+        "502014a225b075a01c316b2b55d8d9f6768ed25dd98038e58e96d8f75289865e#3",
+        "502014a225b075a01c316b2b55d8d9f6768ed25dd98038e58e96d8f75289865e#7",
+        "502014a225b075a01c316b2b55d8d9f6768ed25dd98038e58e96d8f75289865e#1",
+        "502014a225b075a01c316b2b55d8d9f6768ed25dd98038e58e96d8f75289865e#2",
+        "f09aa8bfa9ed00191a64c0000a8676e143ab6c382d5a8c6b6863f528cb5db080#314"
+      ],
+      "recall_at_5": 0.6666666666666666,
+      "mrr": 1.0,
+      "retrieval_latency_ms": 7802.32400004752,
+      "limitations": []
+    },
+    {
+      "case_id": "KB-07",
+      "ablation": "hybrid",
+      "retrieval_mode": "hybrid",
+      "reranker_enabled": true,
+      "status": "passed",
+      "retrieved_ids": [
+        "502014a225b075a01c316b2b55d8d9f6768ed25dd98038e58e96d8f75289865e#3",
+        "502014a225b075a01c316b2b55d8d9f6768ed25dd98038e58e96d8f75289865e#4",
+        "7f73283fb56853675d967a4dffb6e0fa3bf2b9f129bfdbcc3a0d1651f28f2266#2",
+        "502014a225b075a01c316b2b55d8d9f6768ed25dd98038e58e96d8f75289865e#7",
+        "502014a225b075a01c316b2b55d8d9f6768ed25dd98038e58e96d8f75289865e#1"
+      ],
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "retrieval_latency_ms": 5672.036299947649,
+      "limitations": []
+    },
+    {
+      "case_id": "KB-07",
+      "ablation": "hybrid_no_rerank",
+      "retrieval_mode": "hybrid",
+      "reranker_enabled": false,
+      "status": "passed",
+      "retrieved_ids": [
+        "502014a225b075a01c316b2b55d8d9f6768ed25dd98038e58e96d8f75289865e#2",
+        "502014a225b075a01c316b2b55d8d9f6768ed25dd98038e58e96d8f75289865e#1",
+        "502014a225b075a01c316b2b55d8d9f6768ed25dd98038e58e96d8f75289865e#3",
+        "f09aa8bfa9ed00191a64c0000a8676e143ab6c382d5a8c6b6863f528cb5db080#342",
+        "502014a225b075a01c316b2b55d8d9f6768ed25dd98038e58e96d8f75289865e#7"
+      ],
+      "recall_at_5": 0.6666666666666666,
+      "mrr": 0.3333333333333333,
+      "retrieval_latency_ms": 5520.733899902552,
+      "limitations": []
+    },
+    {
+      "case_id": "KB-08",
+      "ablation": "dense",
+      "retrieval_mode": "dense",
+      "reranker_enabled": true,
+      "status": "passed",
+      "retrieved_ids": [
+        "446ab1aa73499d19adde93818f11d42aa700d938271743db8304a31aa4fc9e03#4",
+        "446ab1aa73499d19adde93818f11d42aa700d938271743db8304a31aa4fc9e03#1",
+        "33ec284df7a3cf57db55319c3508f1d7c2f72f606d7dbc85d4a571c6ee129389#458",
+        "33ec284df7a3cf57db55319c3508f1d7c2f72f606d7dbc85d4a571c6ee129389#689",
+        "33ec284df7a3cf57db55319c3508f1d7c2f72f606d7dbc85d4a571c6ee129389#457"
+      ],
+      "recall_at_5": 0.0,
+      "mrr": 0.0,
+      "retrieval_latency_ms": 9829.800100065768,
+      "limitations": []
+    },
+    {
+      "case_id": "KB-08",
+      "ablation": "sparse",
+      "retrieval_mode": "sparse",
+      "reranker_enabled": true,
+      "status": "passed",
+      "retrieved_ids": [
+        "446ab1aa73499d19adde93818f11d42aa700d938271743db8304a31aa4fc9e03#4",
+        "446ab1aa73499d19adde93818f11d42aa700d938271743db8304a31aa4fc9e03#1",
+        "33ec284df7a3cf57db55319c3508f1d7c2f72f606d7dbc85d4a571c6ee129389#446",
+        "33ec284df7a3cf57db55319c3508f1d7c2f72f606d7dbc85d4a571c6ee129389#448",
+        "33ec284df7a3cf57db55319c3508f1d7c2f72f606d7dbc85d4a571c6ee129389#442"
+      ],
+      "recall_at_5": 0.0,
+      "mrr": 0.0,
+      "retrieval_latency_ms": 9466.648899950087,
+      "limitations": []
+    },
+    {
+      "case_id": "KB-08",
+      "ablation": "hybrid",
+      "retrieval_mode": "hybrid",
+      "reranker_enabled": true,
+      "status": "passed",
+      "retrieved_ids": [
+        "446ab1aa73499d19adde93818f11d42aa700d938271743db8304a31aa4fc9e03#4",
+        "446ab1aa73499d19adde93818f11d42aa700d938271743db8304a31aa4fc9e03#1",
+        "33ec284df7a3cf57db55319c3508f1d7c2f72f606d7dbc85d4a571c6ee129389#458",
+        "33ec284df7a3cf57db55319c3508f1d7c2f72f606d7dbc85d4a571c6ee129389#689",
+        "33ec284df7a3cf57db55319c3508f1d7c2f72f606d7dbc85d4a571c6ee129389#446"
+      ],
+      "recall_at_5": 0.0,
+      "mrr": 0.0,
+      "retrieval_latency_ms": 8697.112199966796,
+      "limitations": []
+    },
+    {
+      "case_id": "KB-08",
+      "ablation": "hybrid_no_rerank",
+      "retrieval_mode": "hybrid",
+      "reranker_enabled": false,
+      "status": "passed",
+      "retrieved_ids": [
+        "446ab1aa73499d19adde93818f11d42aa700d938271743db8304a31aa4fc9e03#4",
+        "446ab1aa73499d19adde93818f11d42aa700d938271743db8304a31aa4fc9e03#1",
+        "33ec284df7a3cf57db55319c3508f1d7c2f72f606d7dbc85d4a571c6ee129389#444",
+        "446ab1aa73499d19adde93818f11d42aa700d938271743db8304a31aa4fc9e03#3",
+        "33ec284df7a3cf57db55319c3508f1d7c2f72f606d7dbc85d4a571c6ee129389#442"
+      ],
+      "recall_at_5": 0.5,
+      "mrr": 0.25,
+      "retrieval_latency_ms": 7559.42549998872,
+      "limitations": []
+    },
+    {
+      "case_id": "KB-12",
+      "ablation": "dense",
+      "retrieval_mode": "dense",
+      "reranker_enabled": true,
+      "status": "passed",
+      "retrieved_ids": [
+        "502014a225b075a01c316b2b55d8d9f6768ed25dd98038e58e96d8f75289865e#3",
+        "502014a225b075a01c316b2b55d8d9f6768ed25dd98038e58e96d8f75289865e#4",
+        "7f73283fb56853675d967a4dffb6e0fa3bf2b9f129bfdbcc3a0d1651f28f2266#2",
+        "502014a225b075a01c316b2b55d8d9f6768ed25dd98038e58e96d8f75289865e#7",
+        "502014a225b075a01c316b2b55d8d9f6768ed25dd98038e58e96d8f75289865e#1"
+      ],
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "retrieval_latency_ms": 4873.16960003227,
+      "limitations": []
+    },
+    {
+      "case_id": "KB-12",
+      "ablation": "sparse",
+      "retrieval_mode": "sparse",
+      "reranker_enabled": true,
+      "status": "passed",
+      "retrieved_ids": [
+        "502014a225b075a01c316b2b55d8d9f6768ed25dd98038e58e96d8f75289865e#3",
+        "502014a225b075a01c316b2b55d8d9f6768ed25dd98038e58e96d8f75289865e#7",
+        "502014a225b075a01c316b2b55d8d9f6768ed25dd98038e58e96d8f75289865e#1",
+        "502014a225b075a01c316b2b55d8d9f6768ed25dd98038e58e96d8f75289865e#2",
+        "f09aa8bfa9ed00191a64c0000a8676e143ab6c382d5a8c6b6863f528cb5db080#314"
+      ],
+      "recall_at_5": 0.6666666666666666,
+      "mrr": 1.0,
+      "retrieval_latency_ms": 7150.225199991837,
+      "limitations": []
+    },
+    {
+      "case_id": "KB-12",
+      "ablation": "hybrid",
+      "retrieval_mode": "hybrid",
+      "reranker_enabled": true,
+      "status": "passed",
+      "retrieved_ids": [
+        "502014a225b075a01c316b2b55d8d9f6768ed25dd98038e58e96d8f75289865e#3",
+        "502014a225b075a01c316b2b55d8d9f6768ed25dd98038e58e96d8f75289865e#4",
+        "7f73283fb56853675d967a4dffb6e0fa3bf2b9f129bfdbcc3a0d1651f28f2266#2",
+        "502014a225b075a01c316b2b55d8d9f6768ed25dd98038e58e96d8f75289865e#7",
+        "502014a225b075a01c316b2b55d8d9f6768ed25dd98038e58e96d8f75289865e#1"
+      ],
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "retrieval_latency_ms": 5002.665299922228,
+      "limitations": []
+    },
+    {
+      "case_id": "KB-12",
+      "ablation": "hybrid_no_rerank",
+      "retrieval_mode": "hybrid",
+      "reranker_enabled": false,
+      "status": "passed",
+      "retrieved_ids": [
+        "502014a225b075a01c316b2b55d8d9f6768ed25dd98038e58e96d8f75289865e#2",
+        "502014a225b075a01c316b2b55d8d9f6768ed25dd98038e58e96d8f75289865e#1",
+        "502014a225b075a01c316b2b55d8d9f6768ed25dd98038e58e96d8f75289865e#3",
+        "f09aa8bfa9ed00191a64c0000a8676e143ab6c382d5a8c6b6863f528cb5db080#342",
+        "502014a225b075a01c316b2b55d8d9f6768ed25dd98038e58e96d8f75289865e#7"
+      ],
+      "recall_at_5": 0.6666666666666666,
+      "mrr": 0.3333333333333333,
+      "retrieval_latency_ms": 7472.044599941,
+      "limitations": []
+    },
+    {
+      "case_id": "KB-13",
+      "ablation": "dense",
+      "retrieval_mode": "dense",
+      "reranker_enabled": true,
+      "status": "passed",
+      "retrieved_ids": [
+        "446ab1aa73499d19adde93818f11d42aa700d938271743db8304a31aa4fc9e03#4",
+        "446ab1aa73499d19adde93818f11d42aa700d938271743db8304a31aa4fc9e03#1",
+        "33ec284df7a3cf57db55319c3508f1d7c2f72f606d7dbc85d4a571c6ee129389#458",
+        "33ec284df7a3cf57db55319c3508f1d7c2f72f606d7dbc85d4a571c6ee129389#689",
+        "33ec284df7a3cf57db55319c3508f1d7c2f72f606d7dbc85d4a571c6ee129389#457"
+      ],
+      "recall_at_5": 0.0,
+      "mrr": 0.0,
+      "retrieval_latency_ms": 8056.641299976036,
+      "limitations": []
+    },
+    {
+      "case_id": "KB-13",
+      "ablation": "sparse",
+      "retrieval_mode": "sparse",
+      "reranker_enabled": true,
+      "status": "passed",
+      "retrieved_ids": [
+        "446ab1aa73499d19adde93818f11d42aa700d938271743db8304a31aa4fc9e03#4",
+        "446ab1aa73499d19adde93818f11d42aa700d938271743db8304a31aa4fc9e03#1",
+        "33ec284df7a3cf57db55319c3508f1d7c2f72f606d7dbc85d4a571c6ee129389#446",
+        "33ec284df7a3cf57db55319c3508f1d7c2f72f606d7dbc85d4a571c6ee129389#448",
+        "33ec284df7a3cf57db55319c3508f1d7c2f72f606d7dbc85d4a571c6ee129389#442"
+      ],
+      "recall_at_5": 0.0,
+      "mrr": 0.0,
+      "retrieval_latency_ms": 10124.039500020444,
+      "limitations": []
+    },
+    {
+      "case_id": "KB-13",
+      "ablation": "hybrid",
+      "retrieval_mode": "hybrid",
+      "reranker_enabled": true,
+      "status": "passed",
+      "retrieved_ids": [
+        "446ab1aa73499d19adde93818f11d42aa700d938271743db8304a31aa4fc9e03#4",
+        "446ab1aa73499d19adde93818f11d42aa700d938271743db8304a31aa4fc9e03#1",
+        "33ec284df7a3cf57db55319c3508f1d7c2f72f606d7dbc85d4a571c6ee129389#458",
+        "33ec284df7a3cf57db55319c3508f1d7c2f72f606d7dbc85d4a571c6ee129389#689",
+        "33ec284df7a3cf57db55319c3508f1d7c2f72f606d7dbc85d4a571c6ee129389#446"
+      ],
+      "recall_at_5": 0.0,
+      "mrr": 0.0,
+      "retrieval_latency_ms": 8797.56799992174,
+      "limitations": []
+    },
+    {
+      "case_id": "KB-13",
+      "ablation": "hybrid_no_rerank",
+      "retrieval_mode": "hybrid",
+      "reranker_enabled": false,
+      "status": "passed",
+      "retrieved_ids": [
+        "446ab1aa73499d19adde93818f11d42aa700d938271743db8304a31aa4fc9e03#4",
+        "446ab1aa73499d19adde93818f11d42aa700d938271743db8304a31aa4fc9e03#1",
+        "33ec284df7a3cf57db55319c3508f1d7c2f72f606d7dbc85d4a571c6ee129389#444",
+        "446ab1aa73499d19adde93818f11d42aa700d938271743db8304a31aa4fc9e03#3",
+        "33ec284df7a3cf57db55319c3508f1d7c2f72f606d7dbc85d4a571c6ee129389#442"
+      ],
+      "recall_at_5": 0.5,
+      "mrr": 0.25,
+      "retrieval_latency_ms": 7615.207999944687,
+      "limitations": []
+    },
+    {
+      "case_id": "KB-17",
+      "ablation": "dense",
+      "retrieval_mode": "dense",
+      "reranker_enabled": true,
+      "status": "passed",
+      "retrieved_ids": [
+        "502014a225b075a01c316b2b55d8d9f6768ed25dd98038e58e96d8f75289865e#3",
+        "502014a225b075a01c316b2b55d8d9f6768ed25dd98038e58e96d8f75289865e#4",
+        "7f73283fb56853675d967a4dffb6e0fa3bf2b9f129bfdbcc3a0d1651f28f2266#2",
+        "502014a225b075a01c316b2b55d8d9f6768ed25dd98038e58e96d8f75289865e#7",
+        "502014a225b075a01c316b2b55d8d9f6768ed25dd98038e58e96d8f75289865e#1"
+      ],
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "retrieval_latency_ms": 4604.075300041586,
+      "limitations": []
+    },
+    {
+      "case_id": "KB-17",
+      "ablation": "sparse",
+      "retrieval_mode": "sparse",
+      "reranker_enabled": true,
+      "status": "passed",
+      "retrieved_ids": [
+        "502014a225b075a01c316b2b55d8d9f6768ed25dd98038e58e96d8f75289865e#3",
+        "502014a225b075a01c316b2b55d8d9f6768ed25dd98038e58e96d8f75289865e#7",
+        "502014a225b075a01c316b2b55d8d9f6768ed25dd98038e58e96d8f75289865e#1",
+        "502014a225b075a01c316b2b55d8d9f6768ed25dd98038e58e96d8f75289865e#2",
+        "f09aa8bfa9ed00191a64c0000a8676e143ab6c382d5a8c6b6863f528cb5db080#314"
+      ],
+      "recall_at_5": 0.6666666666666666,
+      "mrr": 1.0,
+      "retrieval_latency_ms": 6228.230900014751,
+      "limitations": []
+    },
+    {
+      "case_id": "KB-17",
+      "ablation": "hybrid",
+      "retrieval_mode": "hybrid",
+      "reranker_enabled": true,
+      "status": "passed",
+      "retrieved_ids": [
+        "502014a225b075a01c316b2b55d8d9f6768ed25dd98038e58e96d8f75289865e#3",
+        "502014a225b075a01c316b2b55d8d9f6768ed25dd98038e58e96d8f75289865e#4",
+        "7f73283fb56853675d967a4dffb6e0fa3bf2b9f129bfdbcc3a0d1651f28f2266#2",
+        "502014a225b075a01c316b2b55d8d9f6768ed25dd98038e58e96d8f75289865e#7",
+        "502014a225b075a01c316b2b55d8d9f6768ed25dd98038e58e96d8f75289865e#1"
+      ],
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "retrieval_latency_ms": 4788.93020004034,
+      "limitations": []
+    },
+    {
+      "case_id": "KB-17",
+      "ablation": "hybrid_no_rerank",
+      "retrieval_mode": "hybrid",
+      "reranker_enabled": false,
+      "status": "passed",
+      "retrieved_ids": [
+        "502014a225b075a01c316b2b55d8d9f6768ed25dd98038e58e96d8f75289865e#2",
+        "502014a225b075a01c316b2b55d8d9f6768ed25dd98038e58e96d8f75289865e#1",
+        "502014a225b075a01c316b2b55d8d9f6768ed25dd98038e58e96d8f75289865e#3",
+        "f09aa8bfa9ed00191a64c0000a8676e143ab6c382d5a8c6b6863f528cb5db080#342",
+        "502014a225b075a01c316b2b55d8d9f6768ed25dd98038e58e96d8f75289865e#7"
+      ],
+      "recall_at_5": 0.6666666666666666,
+      "mrr": 0.3333333333333333,
+      "retrieval_latency_ms": 4921.036800020374,
+      "limitations": []
+    },
+    {
+      "case_id": "KB-18",
+      "ablation": "dense",
+      "retrieval_mode": "dense",
+      "reranker_enabled": true,
+      "status": "passed",
+      "retrieved_ids": [
+        "446ab1aa73499d19adde93818f11d42aa700d938271743db8304a31aa4fc9e03#4",
+        "446ab1aa73499d19adde93818f11d42aa700d938271743db8304a31aa4fc9e03#1",
+        "33ec284df7a3cf57db55319c3508f1d7c2f72f606d7dbc85d4a571c6ee129389#458",
+        "33ec284df7a3cf57db55319c3508f1d7c2f72f606d7dbc85d4a571c6ee129389#689",
+        "33ec284df7a3cf57db55319c3508f1d7c2f72f606d7dbc85d4a571c6ee129389#457"
+      ],
+      "recall_at_5": 0.0,
+      "mrr": 0.0,
+      "retrieval_latency_ms": 11074.220799957402,
+      "limitations": []
+    },
+    {
+      "case_id": "KB-18",
+      "ablation": "sparse",
+      "retrieval_mode": "sparse",
+      "reranker_enabled": true,
+      "status": "passed",
+      "retrieved_ids": [
+        "446ab1aa73499d19adde93818f11d42aa700d938271743db8304a31aa4fc9e03#4",
+        "446ab1aa73499d19adde93818f11d42aa700d938271743db8304a31aa4fc9e03#1",
+        "33ec284df7a3cf57db55319c3508f1d7c2f72f606d7dbc85d4a571c6ee129389#446",
+        "33ec284df7a3cf57db55319c3508f1d7c2f72f606d7dbc85d4a571c6ee129389#448",
+        "33ec284df7a3cf57db55319c3508f1d7c2f72f606d7dbc85d4a571c6ee129389#442"
+      ],
+      "recall_at_5": 0.0,
+      "mrr": 0.0,
+      "retrieval_latency_ms": 8570.916899945587,
+      "limitations": []
+    },
+    {
+      "case_id": "KB-18",
+      "ablation": "hybrid",
+      "retrieval_mode": "hybrid",
+      "reranker_enabled": true,
+      "status": "passed",
+      "retrieved_ids": [
+        "446ab1aa73499d19adde93818f11d42aa700d938271743db8304a31aa4fc9e03#4",
+        "446ab1aa73499d19adde93818f11d42aa700d938271743db8304a31aa4fc9e03#1",
+        "33ec284df7a3cf57db55319c3508f1d7c2f72f606d7dbc85d4a571c6ee129389#458",
+        "33ec284df7a3cf57db55319c3508f1d7c2f72f606d7dbc85d4a571c6ee129389#689",
+        "33ec284df7a3cf57db55319c3508f1d7c2f72f606d7dbc85d4a571c6ee129389#446"
+      ],
+      "recall_at_5": 0.0,
+      "mrr": 0.0,
+      "retrieval_latency_ms": 10017.530300072394,
+      "limitations": []
+    },
+    {
+      "case_id": "KB-18",
+      "ablation": "hybrid_no_rerank",
+      "retrieval_mode": "hybrid",
+      "reranker_enabled": false,
+      "status": "passed",
+      "retrieved_ids": [
+        "446ab1aa73499d19adde93818f11d42aa700d938271743db8304a31aa4fc9e03#4",
+        "446ab1aa73499d19adde93818f11d42aa700d938271743db8304a31aa4fc9e03#1",
+        "33ec284df7a3cf57db55319c3508f1d7c2f72f606d7dbc85d4a571c6ee129389#444",
+        "446ab1aa73499d19adde93818f11d42aa700d938271743db8304a31aa4fc9e03#3",
+        "33ec284df7a3cf57db55319c3508f1d7c2f72f606d7dbc85d4a571c6ee129389#442"
+      ],
+      "recall_at_5": 0.5,
+      "mrr": 0.25,
+      "retrieval_latency_ms": 8387.12420000229,
+      "limitations": []
+    }
+  ],
+  "ragas": {
+    "status": "blocked",
+    "faithfulness": null,
+    "answer_relevancy": null,
+    "context_precision": null,
+    "context_recall": null,
+    "judge_calls": 32,
+    "errors": ["incomplete_or_rate_limited_judging"]
+  }
+}

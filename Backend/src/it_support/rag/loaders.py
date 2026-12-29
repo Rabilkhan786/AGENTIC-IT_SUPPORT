@@ -31,24 +31,22 @@ def load_document(path: Path) -> list[Document]:
     suffix = path.suffix.lower()
 
     if suffix == ".pdf":
-        loader = PyPDFLoader(str(path))
+        documents = PyPDFLoader(str(path)).load()
 
     elif suffix == ".docx":
-        loader = Docx2txtLoader(str(path))
+        documents = Docx2txtLoader(str(path)).load()
 
     elif suffix in {".md", ".txt"}:
-        loader = TextLoader(str(path), encoding="utf-8")
+        documents = TextLoader(str(path), encoding="utf-8").load()
 
     else:
         raise ValueError(f"Unsupported document type: {suffix}")
-
-    documents = loader.load()
 
     if not any(document.page_content.strip() for document in documents):
         raise ValueError("Document contains no readable text")
 
     for document in documents:
-        metadata = {
+        metadata: dict[str, str | int] = {
             "file_name": path.name,
             "file_type": suffix.lstrip("."),
         }

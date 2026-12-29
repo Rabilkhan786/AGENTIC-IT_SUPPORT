@@ -1,56 +1,21 @@
-"""Configure structured application logging with approved metadata fields."""
+"""Logging configuration helpers."""
 
-import json
 import logging
-import sys
-from datetime import UTC, datetime
 
-from it_support.config.settings import Settings
+from it_support.config.settings import PROJECT_ROOT, get_settings
 
-
-SAFE_FIELDS = ("request_id", "event", "status", "duration_ms")
-HANDLER_NAME = "it-support-json"
+LOG_FILE = PROJECT_ROOT / "logs" / "app.log"
 
 
-class JsonFormatter(logging.Formatter):
-    """Format application logs as structured JSON."""
+def configure_logging() -> None:
+    """Configure console and file logging for the application."""
+    LOG_FILE.parent.mkdir(parents=True, exist_ok=True)
 
-    def format(self, record: logging.LogRecord) -> str:
-        """Include approved log fields without recording raw messages."""
-        fields = {
-            name: getattr(record, name, None)
-            for name in SAFE_FIELDS
-        }
-
-        return json.dumps(
-            {
-                "timestamp": datetime.fromtimestamp(record.created, UTC)
-                .isoformat()
-                .replace("+00:00", "Z"),
-                "level": record.levelname,
-                "logger": record.name,
-                **fields,
-            }
-        )
-
-
-def configure_logging(settings: Settings) -> None:
-    """Configure a reusable JSON logging handler for the application."""
-    root_logger = logging.getLogger()
-    root_logger.setLevel(settings.log_level)
-
-    handler = next(
-        (
-            handler
-            for handler in root_logger.handlers
-            if handler.name == HANDLER_NAME
-        ),
-        None,
+    logging.basicConfig(
+        level=get_settings().log_level,
+        format="%(asctime)s %(levelname)s %(name)s %(message)s",
+        handlers=[
+            logging.StreamHandler(),
+            logging.FileHandler(LOG_FILE, encoding="utf-8"),
+        ],
     )
-
-    if handler is None:
-        handler = logging.StreamHandler(sys.stdout)
-        handler.set_name(HANDLER_NAME)
-        root_logger.addHandler(handler)
-
-    handler.setFormatter(JsonFormatter())

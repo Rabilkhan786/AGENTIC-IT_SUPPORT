@@ -1,7 +1,7 @@
 [project]
 name = "it-support-agent"
 version = "0.1.0"
-description = "Enterprise autonomous IT support and remediation agent"
+description = "Enterprise Agentic IT Support Copilot"
 requires-python = ">=3.12"
 dependencies = [
     "fastapi>=0.115,<1.0",
@@ -17,8 +17,14 @@ dependencies = [
     "uvicorn[standard]>=0.34,<1.0",
     "pyyaml>=6.0,<7.0",
     "langchain-classic>=1.0,<2.0",
+    "langchain>=1.0,<2.0",
     "langchain-pinecone>=0.2,<1.0",
     "supabase>=2.0,<3.0",
+    "langgraph>=0.2,<2.0",
+    "langchain-groq>=0.2,<2.0",
+    "langgraph-checkpoint-postgres>=3.0,<4.0",
+    "langchain-tavily>=0.1,<1.0",
+    "langchain-mcp-adapters>=0.1,<1.0",
 ]
 
 [dependency-groups]
@@ -30,6 +36,7 @@ dev = [
     "ruff>=0.9,<1.0",
     "types-pyyaml>=6.0,<7.0",
 ]
+evaluation = ["ragas>=0.2,<1.0"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

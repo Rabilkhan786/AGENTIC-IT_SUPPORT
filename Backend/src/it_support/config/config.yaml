@@ -11,6 +11,17 @@ api:
 database:
   connect_timeout_seconds: 10
 
+checkpointing:
+  enabled: true
+
+phase9:
+  max_model_calls: 5
+  max_diagnostic_calls: 4
+  max_retries: 1
+  max_failures: 2
+  max_elapsed_seconds: 30
+  approval_expiry_minutes: 30
+
 storage:
   bucket_name: it-support-documents
   timeout_seconds: 30
@@ -26,12 +37,19 @@ models:
   reranker: bge-reranker-v2-m3
   reranker_enabled: true
 
+llm:
+  model: openai/gpt-oss-120b
+  temperature: 0
+  max_tokens: 2048
+
 pinecone:
   dense_index_name: it-support-kb-dense
   sparse_index_name: it-support-kb-sparse
   namespace: company-knowledge
   dense_metric: cosine
   sparse_metric: dotproduct
+  cloud: aws
+  region: us-east-1
 
 chunking:
   chunk_size: 1200
@@ -44,3 +62,29 @@ retrieval:
   rrf_k: 60
   rerank_top_n: 5
   weights: [0.5, 0.5]
+
+public_search:
+  enabled: true
+  max_calls_per_turn: 1
+  max_results: 3
+  max_query_chars: 160
+  search_depth: basic
+  allowed_domains:
+    - learn.microsoft.com
+    - support.microsoft.com
+    - support.apple.com
+    - support.google.com
+
+mcp:
+  enabled: true
+  target_ref: repo:Rabilkhan786/it-support-demo
+  servers:
+    github:
+      transport: streamable_http
+      url: https://api.githubcopilot.com/mcp/
+      timeout: 30
+      headers:
+        Authorization: "Bearer ${GITHUB_PERSONAL_ACCESS_TOKEN}"
+  allowed_tools:
+    - github_issue_write
+    - github_issue_read

@@ -32,8 +32,7 @@ Thumbs.db
 .vscode/
 .idea/
 
-# Local agent state
-.agents/
+
 
 # Local source data
 DATA/
